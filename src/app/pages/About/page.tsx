@@ -1,206 +1,153 @@
+// pages/about.tsx  or  app/about/page.tsx
 import Header from '@/components/journal/Header';
-import Footer from '@/components/Footer';
-import { BookOpen, Users, Globe, Award, Target, Eye } from 'lucide-react';
+import Footer from '@/components/JournalFooter';
 
 export default function AboutPage() {
-  const milestones = [
-    { year: '2006', event: 'Collection Founded' },
-    { year: '2013', event: 'Serial Founded (Volume 8)' },
-    { year: '2021', event: 'Moved to Organization Studies Research Network' },
-    { year: '2024', event: 'Continued Growth and Excellence' },
-  ];
-
-  const values = [
-    {
-      icon: Target,
-      title: 'Our Mission',
-      description: 'The Journal of Engineering Education serves to cultivate, disseminate, and archive scholarly research in engineering education.',
-    },
-    {
-      icon: Eye,
-      title: 'Our Vision',
-      description: 'The Journal of Engineering Education seeks to help define and shape a body of knowledge derived from scholarly research that leads to timely and significant improvements in engineering education worldwide.',
-    },
-    {
-      icon: Globe,
-      title: 'Role',
-      description: 'The Journal of Engineering Education is more than a place to publish papers—it is a vital partner in the global community of stakeholders dedicated to advancing research in engineering education from pre-college to post-graduate professional education.',
-    },
-    {
-      icon: Award,
-      title: 'Research Areas',
-      description: `The journal covers diverse engineering education research guided by five areas: engineering epistemologies, learning mechanisms, learning systems, diversity and inclusiveness, and assessment—examining engineering thinking, knowledge development, instructional practices, human diversity, and evaluation methods globally.`,
-    },
-  ];
-
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-slate-100">
+    <div className="min-h-screen bg-white">
       <Header />
 
-      <main className="container mx-auto px-4 py-12">
-        {/* Page Header */}
-        <div className="bg-white rounded-2xl shadow-lg p-8 md:p-12 mb-8">
-          <div className="flex items-center mb-6">
-            <BookOpen className="w-12 h-12 text-blue-600 mr-4" />
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-900">About JEE</h1>
+      <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 max-w-5xl">
+        {/* Page Title */}
+        <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-2">
+          About the Journal
+        </h1>
+        <p className="text-xl text-gray-600 mb-12">
+          International Journal of Information Management (IJIM)
+        </p>
+
+        {/* Aims and Scope */}
+        <section className="mb-16">
+          <h2 className="text-3xl font-bold text-gray-900 mb-6">
+            Aims and Scope
+          </h2>
+          <div className="text-gray-700 leading-relaxed space-y-6 text-lg">
+            <p>
+              The <strong>International Journal of Information Management (IJIM)</strong> is a leading outlet for high-impact research in the information systems (IS) field. It embraces an inclusive range of topics, levels of analysis, and perspectives, reflecting all facets of information systems globally.
+            </p>
+
+            <p>The journal focuses on:</p>
+            <ul className="list-disc pl-6 space-y-3">
+              <li>
+                Design, development, implementation, and management of information technologies and systems in organizational and societal contexts;
+              </li>
+              <li>
+                Strategic integration of IT in business, including IT strategy, governance, and organizational change management;
+              </li>
+              <li>
+                Digital innovation and emerging technologies—for example, research on social media, mobile and cloud computing, digital platforms and ecosystems, big data analytics, artificial intelligence, the Internet of Things, blockchains, and other cutting-edge technologies and their convergence;
+              </li>
+              <li>
+                Organizational initiatives that enhance decision-making and business intelligence;
+              </li>
+              <li>
+                Use, impact, and value of information systems on individuals, organizations, and society, including studies of how IS influences organizational performance and processes, user behavior and experience, economics of IT, and public or institutional policy;
+              </li>
+              <li>
+                Organizationally contextualized ethical, social, and policy issues that are arising in the digital era (for instance, research on data privacy, security and resilience of IT infrastructures, sustainability, digital inclusion, and the societal implications of information technology).
+              </li>
+            </ul>
+
+            <p>
+              By covering this broad spectrum of topics, IJIM provides a comprehensive forum for both theoretical advances and practical insights into contemporary information systems in business contexts.
+            </p>
           </div>
-          <p className="text-xl text-gray-600 leading-relaxed">
-            International Journal of Engineering Education 
-          </p>
-        </div>
+        </section>
 
-        {/* Main Content */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          <div className="lg:col-span-2 space-y-8">
-            {/* Overview Section */}
-            <section className="bg-white rounded-2xl shadow-lg p-8 md:p-12">
-              <h2 className="text-3xl font-bold text-gray-900 mb-6 border-b-4 border-blue-600 pb-3 inline-block">
-                Overview
-              </h2>
+        {/* Theoretical and Methodological Rigor */}
+        <section className="mb-16">
+          <h2 className="text-3xl font-bold text-gray-900 mb-6">
+            Theoretical and Methodological Rigor
+          </h2>
+          <div className="text-gray-700 leading-relaxed space-y-6 text-lg">
+            <p>
+              IJIM is committed to the highest standards of academic rigor and scholarly contribution, publishing only work that is innovative, insightful, and rigorously developed. Specifically:
+            </p>
 
-              <div className="prose prose-lg max-w-none text-gray-700 space-y-6 text-justify">
-                <p>
-                  The <strong>Journal of Engineering Education (JEE)</strong> is a leading international, peer-reviewed scholarly journal dedicated to the advancement of engineering education research, theory, and practice. Published quarterly by Wiley on behalf of the American Society for Engineering Education (ASEE), the journal serves as a premier platform for disseminating high-impact, evidence-based research that informs how engineering is taught, learned, assessed, and governed across diverse educational and professional settings.
-                </p>
+            <ul className="list-disc pl-6 space-y-4">
+              <li>
+                We seek papers that make strong academic contributions, whether by building new theory or significantly extending existing frameworks. The journal values research that develops a scholarly understanding based on empirical evidence while also offering novel theoretical insights. Papers that do not advance theory or design in a significant way will be desk rejected.
+              </li>
+              <li>
+                Each paper is expected to have a clear theoretical or design science grounding and to articulate its contribution to the broader IS literature, whether it be by challenging existing assumptions, integrating streams of research, unveiling new relationships and constructs, or designing new artifacts.
+              </li>
+              <li>
+                We welcome diverse research methodologies and encourage authors to employ the approach best suited to their research question. Submissions may be quantitative (e.g. large-scale surveys, experiments, analytics), qualitative (e.g. case studies, ethnographies, interviews), design science (artifacts and solutions demonstrating IT innovation), or analytical/modeling studies.
+              </li>
+              <li>
+                While we welcome research that draws on perspectives from computer science, management, economics, psychology, sociology, organization science, and other related disciplines, our focus is on information systems and information management. Any papers narrowly focused (e.g., marketing or agriculture) will be desk rejected.
+              </li>
+              <li>
+                Novel combinations of theories or methods that address complex IS phenomena are welcomed. Regardless of approach, all submissions must demonstrate methodological rigor, sound analysis, and validity of results. The journal ensures a rich methodological plurality that advances the IS field’s knowledge base.
+              </li>
+            </ul>
+          </div>
+        </section>
 
-                <p>
-                  JEE is committed to publishing research that moves beyond descriptive accounts of educational practice to offer deep theoretical insight, methodological rigor, and clear implications for engineering education systems worldwide. The journal emphasizes scholarship that contributes to a cumulative and coherent body of knowledge, strengthening the intellectual foundations of engineering education as a distinct and mature field of inquiry.
-                </p>
-
-                <p>
-                  The journal welcomes original research articles that investigate learning processes, instructional strategies, curriculum design, assessment and evaluation, institutional structures, and socio-cultural dimensions of engineering education. Contributions may draw upon learning sciences, educational psychology, cognitive science, sociology, organizational studies, policy analysis, and engineering practice, provided that the research is clearly grounded within an engineering education framework.
-                </p>
-
-                <p>
-                  A defining feature of JEE is its strong emphasis on methodological quality and scholarly rigor. Published studies are expected to demonstrate robust research design, transparent analytical procedures, and verifiable and replicable evidence. Both empirical and theoretical contributions should articulate clear research questions, situate findings within existing literature, and advance understanding in ways that are meaningful for researchers, educators, and decision-makers.
-                </p>
-
-                <p>
-                  JEE also plays a critical role in addressing contemporary challenges in engineering education, including equity, diversity, inclusion, ethics, sustainability, and the professional formation of engineers. The journal actively encourages research that examines how educational structures and pedagogical practices shape access, participation, identity, and success in engineering pathways.
-                </p>
-
-                <p>
-                  By fostering dialogue between research, educational practice, and policy, the Journal of Engineering Education supports informed decision-making at institutional, national, and international levels. Its readership includes academic researchers, engineering educators, curriculum developers, accreditation and quality-assurance bodies, policymakers, and industry stakeholders concerned with the preparation of future engineers.
-                </p>
-
-                <p>
-                  Through its commitment to scholarly excellence, intellectual integrity, and global relevance, JEE continues to shape the direction of engineering education research and to influence how engineering education evolves in response to societal, technological, and economic change.
-                </p>
-              </div>
-            </section>
-
-            {/* Mission & Vision */}
-            <section className="bg-white rounded-2xl shadow-lg p-8 md:p-12">
-              <h2 className="text-3xl font-bold text-gray-900 mb-6 border-b-4 border-blue-600 pb-3 inline-block">
-                Our Mission & Vision
-              </h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {values.map((value) => (
-                  <div
-                    key={value.title}
-                    className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-6 hover:shadow-md transition-shadow duration-300"
-                  >
-                    <value.icon className="w-10 h-10 text-blue-600 mb-4" />
-                    <h3 className="text-xl font-bold text-gray-900 mb-3">{value.title}</h3>
-                    <p className="text-gray-700 text-justify">{value.description}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            {/* Editorial Board */}
-            <section className="bg-white rounded-2xl shadow-lg p-8 md:p-12">
-              <h2 className="text-3xl font-bold text-gray-900 mb-6 border-b-4 border-blue-600 pb-3 inline-block">
-                Editorial Board
-              </h2>
-              <div className="bg-gradient-to-r from-blue-600 to-blue-700 rounded-xl p-6 text-white mb-6">
-                <div className="flex items-center mb-4">
-                  <Users className="w-8 h-8 mr-3" />
-                  <h3 className="text-2xl font-bold">Leadership</h3>
-                </div>
-                <p className="text-blue-100 mb-2">
-                  The Editorial Board composes of 25 distinguished members from around the world.
-                </p>
-                <p className="text-lg font-semibold">
-                  Chaired by: <span className="text-blue-100">David Knight</span>
-                </p>
-              </div>
-              <p className="text-gray-700">
-                The roles of the Editorial Board for the <strong>Journal of Engineering Education (JEE)</strong> are to provide expert input on manuscripts submitted to JEE and to help shape journal policy and scope. New Editorial Board members are appointed by the JEE Editor with input from other Editorial Board members. The position of Editor is typically a five-year term. Terms for Associate Editors, Senior Associate Editors, and Deputy Editors are three years in duration, and for Assistant Editors they are typically one year in duration. All these positions are renewable for one additional term, and individuals can advance from Assistant Editor to Associate Editor, and from Associate Editor to Senior Associate Editor and/or Deputy Editor. If you are interested in joining the JEE Editorial Board, please contact a current member of the Editorial Board listed below.
+        {/* Article Types */}
+        <section className="mb-16">
+          <h2 className="text-3xl font-bold text-gray-900 mb-6">
+            Article Types
+          </h2>
+          <div className="text-gray-700 leading-relaxed space-y-8 text-lg">
+            <div>
+              <h3 className="text-2xl font-semibold mb-3">Research Articles</h3>
+              <p>
+                Full-length, theoretically grounded manuscripts that advance knowledge in information and management through rigorous conceptual development and empirical validation. Submissions should clearly align with the journal’s scope and mission.
               </p>
-            </section>
+            </div>
+
+            <div>
+              <h3 className="text-2xl font-semibold mb-3">Research Methods Articles</h3>
+              <p>
+                These articles focus on advancing the practice of doing research. This includes papers that introduce or refine methodologies (quantitative, qualitative, or computational, including AI-enabled methods), discuss innovations in data collection or analysis, or reflect on research design, theory building, and scholarly inquiry.
+              </p>
+            </div>
+
+            <div>
+              <h3 className="text-2xl font-semibold mb-3">Theory and Review Articles</h3>
+              <p>
+                These submissions offer integrative reviews of existing literature and develop frameworks that organize knowledge and guide future research. Authors are encouraged to identify gaps, evaluate theoretical contributions, and propose novel directions or conceptual models that shape the evolution of the field.
+              </p>
+            </div>
+
+            <div>
+              <h3 className="text-2xl font-semibold mb-3">Research Notes</h3>
+              <p>
+                Short-form articles that provide timely and focused contributions, such as replication studies, critical re-evaluations of past findings, or exploratory research that challenges prevailing assumptions. This category welcomes contrarian perspectives and constructive critique that fosters healthy academic debate.
+              </p>
+            </div>
+
+            <p className="font-medium italic text-gray-800 mt-8">
+              A Leading Outlet for Cutting-Edge Scholarship
+            </p>
+            <p>
+              As a premier journal in information systems and information management, IJIM aspires to publish only the highest quality scholarship in the discipline. We are dedicated to maintaining a rigorous peer-review process and upholding ethical publication standards to ensure excellence and integrity in the research we disseminate. The journal seeks out groundbreaking and forward-looking studies that push the boundaries of current knowledge and explore emerging frontiers in information systems research. Our goal is to remain at the forefront of the field, by attracting influential research that will set scholarly agendas and guide future inquiry. In line with this goal, IJIM promotes innovative and theory-driven research that is also relevant and insightful for global audiences of scholars. Through its broad scope and unwavering commitment to rigor, IJIM positions itself as a premier venue for cutting-edge IS research. We invite authors to submit their best work to IJIM, confident that our journal provides an authoritative platform to advance the state of knowledge and practice in information systems and to shape the future direction of the field.
+            </p>
           </div>
+        </section>
 
-          {/* Sidebar */}
-          <div className="lg:col-span-1 space-y-6">
-            {/* Quick Facts */}
-            <div className="bg-white rounded-2xl shadow-lg p-6">
-              <h3 className="text-xl font-bold text-gray-900 mb-4">Quick Facts</h3>
-              <div className="space-y-4">
-                <div className="border-l-4 border-blue-600 pl-4">
-                  <p className="text-sm text-gray-500">Founded</p>
-                  <p className="font-semibold text-gray-900">2000 (Collection)</p>
-                </div>
-                <div className="border-l-4 border-blue-600 pl-4">
-                  <p className="text-sm text-gray-500">Serial Start</p>
-                  <p className="font-semibold text-gray-900">2000 (Volume 89)</p>
-                </div>
-                <div className="border-l-4 border-blue-600 pl-4">
-                  <p className="text-sm text-gray-500">Frequency</p>
-                  <p className="font-semibold text-gray-900">Monthly</p>
-                </div>
-                <div className="border-l-4 border-blue-600 pl-4">
-                  <p className="text-sm text-gray-500">ISSN Online</p>
-                  <p className="font-semibold text-gray-900 font-mono">2168-9830</p>
-                </div>
-                <div className="border-l-4 border-blue-600 pl-4">
-                  <p className="text-sm text-gray-500">Impact Factor</p>
-                  <p className="font-semibold text-gray-900">3.4</p>
-                </div>
-                <div className="border-l-4 border-blue-600 pl-4">
-                  <p className="text-sm text-gray-500">Board Members</p>
-                  <p className="font-semibold text-gray-900">25</p>
-                </div>
-              </div>
-            </div>
+        {/* Open Data Policy */}
+        <section className="mb-16">
+          <h2 className="text-3xl font-bold text-gray-900 mb-6">
+            Open Data Policy
+          </h2>
+          <div className="text-gray-700 leading-relaxed space-y-6 text-lg">
+            <p>
+              <strong>International Journal of Information Management</strong> is committed to research transparency and reproducibility through its Open Data policy. Authors are required to:
+            </p>
 
-            {/* Contact Card */}
-            <div className="bg-gradient-to-br from-blue-600 to-blue-700 rounded-2xl shadow-lg p-6 text-white">
-              <h3 className="text-xl font-bold mb-4">Contact Us</h3>
-              <div className="space-y-3 text-sm">
-                <p className="font-semibold">David Knight</p>
-                <p className="text-blue-100">101 Station Landing Suite 300</p>
-                <p className="text-blue-100">Medford, MA 02155, USA</p>
-                <p className="text-blue-100">Phone: +1 781 388 8508</p>
-                <a
-                  href="mailto:office@cg-scholar-organizationalstudies.org"
-                  className="inline-block bg-white text-blue-600 px-4 py-2 rounded-lg font-semibold hover:bg-blue-50 transition-colors duration-200 mt-2"
-                >
-                  Email Us
-                </a>
-              </div>
-            </div>
+            <ul className="list-disc pl-6 space-y-3">
+              <li>Deposit their research data in a relevant data repository</li>
+              <li>Include appropriate citations and links to these datasets in their article</li>
+              <li>Provide a Research Data Availability Statement</li>
+            </ul>
 
-            {/* Related Links */}
-            <div className="bg-white rounded-2xl shadow-lg p-6">
-              <h3 className="text-xl font-bold text-gray-900 mb-4">Related Links</h3>
-              <div className="space-y-2">
-                <a href="/pages/Editorial" className="block text-blue-600 hover:text-blue-800 hover:bg-blue-50 px-3 py-2 rounded-lg transition-colors">
-                  → Editorial Team
-                </a>
-                <a href="/pages/Editorial" className="block text-blue-600 hover:text-blue-800 hover:bg-blue-50 px-3 py-2 rounded-lg transition-colors">
-                  → Editorial Policies
-                </a>
-                <a href="/pages/Scope" className="block text-blue-600 hover:text-blue-800 hover:bg-blue-50 px-3 py-2 rounded-lg transition-colors">
-                  → Focus & Scope
-                </a>
-                <a href="/pages/Editorial" className="block text-blue-600 hover:text-blue-800 hover:bg-blue-50 px-3 py-2 rounded-lg transition-colors">
-                  → Publication Ethics
-                </a>
-              </div>
-            </div>
+            <p>
+              If data sharing is not possible due to ethical, legal, or proprietary constraints, authors must include a detailed statement explaining why the research data cannot be shared.
+            </p>
           </div>
-        </div>
+        </section>
       </main>
 
       <Footer />

@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Header from '@/components/journal/Header';
-import Footer from '@/components/Footer';
+import Footer from '@/components/JournalFooter';
 import { HelpCircle, Mail, Phone, MapPin, MessageSquare, Send, CheckCircle } from 'lucide-react';
 
 export default function SupportPage() {

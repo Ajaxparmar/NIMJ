@@ -315,7 +315,7 @@
 
 // app/pages/Archives/issue/[issueId]/page.tsx
 import Header from '@/components/journal/Header';
-import Footer from '@/components/Footer';
+import Footer from '@/components/JournalFooter';
 import { BookOpen, Calendar, User } from 'lucide-react';
 import ArticleCard from '@/components/ArticleActions'; // ← new client component
 

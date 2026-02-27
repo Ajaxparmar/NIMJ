@@ -9,7 +9,7 @@ import { FileText, Download } from 'lucide-react';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 import Header from '@/components/journal/Header';
-import Footer from '@/components/Footer';
+import Footer from '@/components/JournalFooter';
 
 
 interface Paper {

@@ -1,5 +1,5 @@
 import Header from '@/components/journal/Header';
-import Footer from '@/components/Footer';
+import Footer from '@/components/JournalFooter';
 import { BookOpen, Calendar, Search, Download, Star } from 'lucide-react';
 import Link from 'next/link';
 

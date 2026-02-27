@@ -1,5 +1,5 @@
 import Header from '@/components/journal/Header';
-import Footer from '@/components/Footer';
+import Footer from '@/components/JournalFooter';
 import { Target, BookOpen, Users, Lightbulb, TrendingUp, Globe } from 'lucide-react';
 
 export default function ScopePage() {
