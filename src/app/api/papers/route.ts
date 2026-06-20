@@ -29,6 +29,11 @@ function serverError(message: string, details?: string) {
     { status: 500 }
   );
 }
+const ALLOWED_MIME_TYPES = [
+  "application/pdf",
+  "application/msword", // .doc
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document", // .docx
+];
 
 export async function POST(req: NextRequest) {
   try {
@@ -51,11 +56,19 @@ export async function POST(req: NextRequest) {
     const title = formData.get("title")?.toString()?.trim();
     const keywordsRaw = formData.get("keywords")?.toString()?.trim() || null;
     const authorsJson = formData.get("authors")?.toString()?.trim() || null;
-    const pdfFile = formData.get("pdf") as File | null;
+   const file = formData.get("pdf") as File | null; // keep key name if frontend already uses it
 
     // ── Required fields validation ──────────────────────────────────────
     if (!title) return badRequest("Title is required");
-    if (!pdfFile) return badRequest("PDF file is required");
+    if (!file) return badRequest("Document file is required");
+
+    if (!ALLOWED_MIME_TYPES.includes(file.type)) {
+      return badRequest("Only PDF, DOC, or DOCX files are allowed");
+    }
+
+    if (file.size > 20 * 1024 * 1024) { // 20MB
+      return badRequest("Document file size exceeds 20MB limit");
+    }
     if (!authorsJson) return badRequest("Authors data is required");
 
     // ── Validate volumeId format (MongoDB ObjectId = 24 hex chars) ──────
@@ -63,15 +76,13 @@ export async function POST(req: NextRequest) {
 
 
     // ── Validate PDF file ───────────────────────────────────────────────
-    if (pdfFile.type !== "application/pdf") {
-      return badRequest("Only PDF files are allowed");
-    }
-    if (pdfFile.size > 20 * 1024 * 1024) { // 20MB
-      return badRequest("PDF file size exceeds 20MB limit");
+
+    if (file.size > 20 * 1024 * 1024) { // 20MB
+      return badRequest("Document file size exceeds 20MB limit");
     }
 
     // ── Upload PDF to S3 (or local) ─────────────────────────────────────
-    const { url: pdfUrl } = await uploadFileToS3(pdfFile, "papers");
+    const { url: pdfUrl } = await uploadFileToS3(file, "papers");
 
     // ── Parse keywords ──────────────────────────────────────────────────
     let keywords: string[] = [];
@@ -202,8 +213,8 @@ export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
     const issueId = searchParams.get('issueId')?.trim();
-    
-    
+
+
 
     // ── Required check ────────────────────────────────────────
     if (!issueId || issueId === 'undefined' || issueId.length < 10) {
@@ -223,7 +234,7 @@ export async function GET(request: NextRequest) {
         issueId,           // no spread needed anymore
         isVisible: true,
         status: { not: "REJECTED" }, // only show published papers
-      },    
+      },
       include: {
         authors: {
           select: {

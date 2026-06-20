@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import { Bell, FileText, Lock, Database } from 'lucide-react';
 import Link from 'next/link';
 import { signIn, useSession, signOut } from 'next-auth/react';
@@ -85,9 +86,9 @@ export default function Sidebar() {
             sessionData?.user?.role === "ADMIN" ||
             sessionData?.user?.role === "SUPER_ADMIN"
           ) {
-            router.push("/admin/users");
+            router.push("/journal/international-journal-of-information-management/admin/users");
           } else {
-            router.push("/pages/my-papers");
+            router.push("/journal/international-journal-of-information-management/pages/my-papers");
           }
 
 
@@ -139,14 +140,14 @@ export default function Sidebar() {
               {session.user?.role === 'ADMIN' || session.user?.role === 'SUPER_ADMIN' ? (
                 <Link
                   href="/admin/users"
-                  className="block w-full bg-blue-600 text-white py-2 rounded-lg font-semibold hover:bg-blue-700 transition-colors duration-200 text-center"
+                  className="block w-full bg-blue-900 text-white py-2 font-semibold hover:bg-blue-900 transition-colors duration-200 text-center"
                 >
                   Go to Admin Panel
                 </Link>
               ) : (
                 <Link
-                  href="/pages/my-papers"
-                  className="block w-full bg-blue-600 text-white py-2 rounded-lg font-semibold hover:bg-blue-700 transition-colors duration-200 text-center"
+                  href="/journal/international-journal-of-information-management/pages/my-papers"
+                  className="block w-full bg-blue-900 text-white py-2  font-semibold hover:bg-blue-900 transition-colors duration-200 text-center"
                 >
                   My Papers
                 </Link>
@@ -154,7 +155,7 @@ export default function Sidebar() {
 
               <button
                 onClick={handleLogout}
-                className="w-full bg-gray-200 text-gray-700 py-2 rounded-lg font-semibold hover:bg-gray-300 transition-colors duration-200"
+                className="w-full bg-gray-200 text-gray-700 py-2  font-semibold hover:bg-gray-300 transition-colors duration-200"
               >
                 Logout
               </button>
@@ -187,18 +188,18 @@ export default function Sidebar() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 disabled={isLoading}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent disabled:bg-gray-100 disabled:cursor-not-allowed"
+                className="w-full px-4 py-2 border border-gray-300  focus:ring-2 focus:ring-blue-900 focus:border-transparent disabled:bg-gray-100 disabled:cursor-not-allowed"
                 placeholder="Enter password"
               />
             </div>
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full bg-blue-600 text-white py-2 rounded-lg font-semibold hover:bg-blue-700 transition-colors duration-200 disabled:bg-blue-400 disabled:cursor-not-allowed flex items-center justify-center"
+              className="w-full bg-blue-900 text-white py-2 font-semibold hover:bg-blue-900 transition-colors duration-200 disabled:bg-blue-400 disabled:cursor-not-allowed flex items-center justify-center"
             >
               {isLoading ? (
                 <>
-                  <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
+                  <div className="animate-spin  h-4 w-4 border-b-2 border-white mr-2"></div>
                   Logging in...
                 </>
               ) : (
@@ -207,72 +208,19 @@ export default function Sidebar() {
             </button>
           </form>
         )}
-      </div>
 
-      {/* Notifications */}
-      <div className="bg-white rounded-2xl shadow-lg p-6">
-        <div className="flex items-center mb-4">
-          <Bell className="w-5 h-5 text-blue-600 mr-2" />
-          <h3 className="text-lg font-bold text-gray-900">Notifications</h3>
-        </div>
-        <div className="space-y-2 max-h-96 overflow-y-auto">
-          {notifications.map((notification) => (
-            <Link
-              key={notification.id}
-              href="#"
-              className="block p-3 bg-blue-50 rounded-lg text-sm text-gray-700 hover:bg-blue-100 transition-colors duration-200 border-l-4 border-blue-600"
-            >
-              {notification.text}
-            </Link>
-          ))}
-        </div>
-      </div>
-
-      {/* Indexing */}
-      <div className="bg-white rounded-2xl shadow-lg p-6">
-        <div className="flex items-center mb-4">
-          <img src="/imagesk.jpeg" alt="Indexing Services" />
-        </div>
 
       </div>
-
-      {/* Template Download */}
-      <div className="bg-gradient-to-br from-blue-600 to-blue-700 rounded-2xl shadow-lg p-6 text-white">
-        <div className="flex items-center mb-4">
-          <FileText className="w-5 h-5 mr-2" />
-          <h3 className="text-lg font-bold">Template</h3>
-        </div>
-        <div className="space-y-3">
-          <a
-            href="jee.docx" target='_blank'
-            className="block bg-white text-blue-600 px-4 py-3 rounded-lg text-center font-semibold hover:bg-blue-50 transition-colors duration-200"
-          >
-            Download DOC
-          </a>
-          <a
-            href="jee.pdf" target='_blank'
-            className="block bg-white text-blue-600 px-4 py-3 rounded-lg text-center font-semibold hover:bg-blue-50 transition-colors duration-200"
-          >
-            Download PDF
-          </a>
-        </div>
+      <div className="mt-4 text-center w-full p-4 bg-white rounded-2xl shadow-lg">
+        <Image
+          src="/logo.jpg"
+          alt="Logo"
+          className="mx-auto w-full h-auto object-contain rounded-lg"
+          width={196}
+          height={196}
+        />
       </div>
 
-      {/* Quick Links */}
-      <div className="bg-white rounded-2xl shadow-lg p-6">
-        <h3 className="text-lg font-bold text-gray-900 mb-4">Quick Links</h3>
-        <div className="space-y-2">
-          {quickLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="block text-sm text-gray-700 hover:text-blue-600 hover:bg-blue-50 px-3 py-2 rounded-lg transition-colors duration-200"
-            >
-              • {link.label}
-            </Link>
-          ))}
-        </div>
-      </div>
 
 
     </aside>

@@ -29,7 +29,8 @@ export async function GET() {
         { createdAt: 'desc' },
       ],
     });
-
+    console.log(latestVolume);
+    
     if (!latestVolume) {
       return NextResponse.json(
         {

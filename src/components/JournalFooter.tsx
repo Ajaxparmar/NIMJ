@@ -9,7 +9,7 @@ export default function JournalFooter() {
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8 border-b border-gray-300 pb-6">
           <div className="flex flex-col md:flex-row md:items-center gap-4 md:gap-6">
             <div>
-              <strong>Online ISSN: 2667-0968</strong>
+              <strong>ISSN: 0268-4012</strong>
             </div>
             {/* Print ISSN not prominently shown for this journal – omit or comment if needed */}
             {/* <div>Print ISSN: XXXXXXXX</div> */}
@@ -33,7 +33,7 @@ export default function JournalFooter() {
             <ul className="space-y-2">
               <li>
                 <Link
-                  href="https://www.elsevier.com/researcher/author"
+                  href="/"
                   className="hover:text-blue-600 transition-colors"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -43,7 +43,7 @@ export default function JournalFooter() {
               </li>
               <li>
                 <Link
-                  href="https://authors.elsevier.com/tracking/landingpage/selection.do"
+                  href="/"
                   className="hover:text-blue-600 transition-colors"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -53,7 +53,7 @@ export default function JournalFooter() {
               </li>
               <li>
                 <Link
-                  href="https://journalfinder.elsevier.com/"
+                  href="/"
                   className="hover:text-blue-600 transition-colors"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -63,7 +63,7 @@ export default function JournalFooter() {
               </li>
               <li>
                 <Link
-                  href="https://researcheracademy.elsevier.com/"
+                  href="/"
                   className="hover:text-blue-600 transition-colors"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -73,7 +73,7 @@ export default function JournalFooter() {
               </li>
               <li>
                 <Link
-                  href="https://www.elsevier.com/about/policies-and-standards/copyright/permissions"
+                  href="/"
                   className="hover:text-blue-600 transition-colors"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -83,7 +83,7 @@ export default function JournalFooter() {
               </li>
               <li>
                 <Link
-                  href="https://service.elsevier.com/app/home/supporthub/publishing/#authors"
+                  href="/"
                   className="hover:text-blue-600 transition-colors"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -102,7 +102,7 @@ export default function JournalFooter() {
             <ul className="space-y-2">
               <li>
                 <Link
-                  href="https://www.elsevier.com/editor"
+                  href="/"
                   className="hover:text-blue-600 transition-colors"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -112,7 +112,7 @@ export default function JournalFooter() {
               </li>
               <li>
                 <Link
-                  href="https://www.elsevier.com/editor/perk"
+                  href="/"
                   className="hover:text-blue-600 transition-colors"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -122,7 +122,7 @@ export default function JournalFooter() {
               </li>
               <li>
                 <Link
-                  href="https://www.elsevier.com/editor/role/guest"
+                  href="/"
                   className="hover:text-blue-600 transition-colors"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -141,7 +141,7 @@ export default function JournalFooter() {
             <ul className="space-y-2">
               <li>
                 <Link
-                  href="https://www.elsevier.com/reviewer"
+                  href="/"
                   className="hover:text-blue-600 transition-colors"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -151,7 +151,7 @@ export default function JournalFooter() {
               </li>
               <li>
                 <Link
-                  href="https://www.elsevier.com/reviewer/role#3-recognizing-reviewers"
+                  href="/"
                   className="hover:text-blue-600 transition-colors"
                   target="_blank"
                   rel="noopener noreferrer"

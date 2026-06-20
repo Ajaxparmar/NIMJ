@@ -55,7 +55,7 @@ export default function MoreFromJournal() {
             </div>
 
             {/* View all news button */}
-            <div className="mt-6">
+            {/* <div className="mt-6">
               <a
                 href="https://www.sciencedirect.com/journal/international-journal-of-information-management/news"
                 target="_blank"
@@ -64,7 +64,7 @@ export default function MoreFromJournal() {
               >
                 View all news
               </a>
-            </div>
+            </div> */}
           </div>
         )}
 

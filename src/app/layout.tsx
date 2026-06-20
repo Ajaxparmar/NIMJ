@@ -2,37 +2,52 @@
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import "./globals.css";
-
-// Import the CLIENT-SIDE wrapper that provides SessionProvider
-import AuthProvider from '@/components/providers/Providers'; // ← adjust path if needed
+import AuthProvider from '@/components/providers/Providers';
 
 const inter = Inter({
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-inter', // optional — cleaner font usage
+  variable: '--font-inter',
 });
 
 export const metadata: Metadata = {
   title: {
-    default: 'International Journal of Engineering Education',
-    template: '%s | IJIOS', // child pages will have nice titles
+    default: 'International Journal of Information Management',
+    template: '%s | IJIM',
   },
   description:
-    'Exploring new possibilities in knowledge, culture and change management within the broader context of the nature and future of organizations and their impact on society.',
+    'Exploring new possibilities in knowledge, culture and management within the broader context of the nature and future of organizations and their impact on society.',
   keywords: [
-    'ENGINEERING EDUCATION',
-    'interdisciplinary research',
+    'Managements',
+    'Business',
+    'Commerce',
+    'Accounting',
+    'HRM',
+    'multidisciplinary research',
     'academic journal',
     'peer-reviewed',
     'open access',
   ],
-  authors: [{ name: 'willy' }],
+  authors: [{ name: 'Sciencedirect' }],
+
+  icons: {
+    icon: [
+      { url: '/logo.jpg', type: 'image/jpeg', sizes: 'any' },
+    ],
+    shortcut: [
+      { url: '/logo.jpg', type: 'image/jpeg' },
+    ],
+    apple: [
+      { url: '/logo.jpg', type: 'image/jpeg' },
+    ],
+  },
+
   openGraph: {
-    title: 'International Journal of Engineering Education',
+    title: 'International Journal of Information Management',
     description:
-      'Exploring engineering education through interdisciplinary research',
+      'Exploring International Journal of Information Management through Multidisciplinary research',
     type: 'website',
-    locale: 'in-en',
+    locale: 'en_IN',
   },
 };
 
@@ -44,18 +59,14 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-   <link rel="icon" href="/logo.jpeg" type="image/jpeg" />
-
-        {/* Optional: better mobile experience */}
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        {/* You can add more meta tags here later (og:image, twitter, etc.) */}
+        {/* Explicit link tags as fallback for all browsers */}
+        <link rel="icon" href="/logo.jpg" type="image/jpeg" />
+        <link rel="shortcut icon" href="/logo.jpg" type="image/jpeg" />
+        <link rel="apple-touch-icon" href="/logo.jpg" />
       </head>
 
       <body className={`${inter.className} antialiased`}>
-        {/* 
-            Very important → SessionProvider must be inside a "use client" component
-            We use the wrapper AuthProvider for that reason
-        */}
         <AuthProvider>{children}</AuthProvider>
       </body>
     </html>

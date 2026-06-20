@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     default: "Admin Panel | IJIOS",
     template: "%s | Admin | IJIOS",
   },
-  description: "Management dashboard for International Journal of Interdisciplinary Organizational Studies",
+  description: "Management dashboard for Journal of Engineering",
   keywords: ["admin panel", "journal management", "paper review", "editor dashboard"],
 };
 

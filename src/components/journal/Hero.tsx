@@ -12,7 +12,7 @@ export default function JournalMainContent() {
 
           <div className="prose prose-lg prose-gray max-w-none">
             <p>
-              The International Journal of Information Management (IJIM) is a leading outlet for high-impact research in the information systems (IS) field. It embraces an inclusive range of topics, levels of analysis, and perspectives, reflecting all facets of information systems globally.
+              The  Journal of Engineering (JOE) is a leading outlet for high-impact research in the information systems (IS) field. It embraces an inclusive range of topics, levels of analysis, and perspectives, reflecting all facets of information systems globally.
             </p>
 
             <p className="mt-4">
@@ -34,7 +34,7 @@ export default function JournalMainContent() {
 
             {/* Link to full aims */}
             <a
-              href="https://www.sciencedirect.com/journal/international-journal-of-information-management/about/aims-and-scope"
+              href="/"
               target="_blank"
               rel="noopener noreferrer"
               className="mt-4 inline-block text-blue-700 hover:underline font-medium"
@@ -59,7 +59,7 @@ export default function JournalMainContent() {
                 The amount you pay may be reduced during submission if applicable.
               </p>
               <a
-                href="https://www.sciencedirect.com/journal/international-journal-of-information-management/publish/open-access-options"
+                href="/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-2 inline-block text-blue-700 hover:underline text-sm"
@@ -69,12 +69,12 @@ export default function JournalMainContent() {
             </div>
 
             {/* Subscription */}
-            <div>
+            {/* <div>
               <h3 className="text-xl font-bold text-gray-900 mb-3">Subscription</h3>
               <p className="text-gray-800">
                 No publication fee charged to authors, and published articles are immediately available to subscribers.
               </p>
-            </div>
+            </div> */}
           </div>
         </section>
       </div>
@@ -116,7 +116,7 @@ export default function JournalMainContent() {
 
           <div className="flex items-center justify-center col-span-2 md:col-span-1">
             <a
-              href="https://www.sciencedirect.com/journal/international-journal-of-information-management/about/insights"
+              href="/"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center px-6 py-3 bg-blue-700 text-white font-medium rounded hover:bg-blue-800 transition-colors"

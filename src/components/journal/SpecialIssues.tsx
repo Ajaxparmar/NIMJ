@@ -65,7 +65,7 @@ export default function SpecialIssuesSection() {
         </div>
 
         {/* Action Buttons */}
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+        {/* <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <a
             href="https://www.sciencedirect.com/journal/international-journal-of-information-management/special-issues"
             target="_blank"
@@ -83,7 +83,7 @@ export default function SpecialIssuesSection() {
           >
             View all issues
           </a>
-        </div>
+        </div> */}
       </div>
     </section>
   );

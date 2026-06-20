@@ -74,6 +74,7 @@ model Paper {
   
   issueId String? @db.ObjectId
   issue   Issue?  @relation(fields: [issueId], references: [id])
+  isPublic Boolean @default(false)
 
   isVisible Boolean @default(true)
   uploadedById String? @db.ObjectId

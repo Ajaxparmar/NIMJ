@@ -41,13 +41,13 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ success: false, error: "Missing required fields" }, { status: 400 });
     }
 
-    const existing = await prisma.user.findFirst({
-      where: { OR: [{ email }, { username }] },
-    });
+    // const existing = await prisma.user.findFirst({
+    //   where: { OR: [{ email }, { username }] },
+    // });
 
-    if (existing) {
-      return NextResponse.json({ success: false, error: "Username or email already exists" }, { status: 409 });
-    }
+    // if (existing) {
+    //   return NextResponse.json({ success: false, error: "Username or email already exists" }, { status: 409 });
+    // }
 
     const hashedPassword = await bcrypt.hash(password, SALT_ROUNDS);
 

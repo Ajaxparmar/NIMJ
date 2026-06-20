@@ -62,7 +62,7 @@ export default function SearchSection({ initialVolumes }: SearchSectionProps) {
     <>
       <section className="bg-white rounded-2xl shadow-lg p-8">
         <div className="flex items-center mb-6">
-          <SearchIcon className="w-6 h-6 text-blue-600 mr-3" />
+          <SearchIcon className="w-12 h-6 text-blue-600 mr-3" />
           <h2 className="text-2xl font-bold text-gray-900">Search Archives</h2>
         </div>
         <div className="flex gap-4">
@@ -71,9 +71,9 @@ export default function SearchSection({ initialVolumes }: SearchSectionProps) {
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search by volume name, year, issue number, period, keyword..."
-            className="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent"
+            className="flex-1 px-4 py-3 border border-gray-300  focus:ring-2 focus:ring-blue-600 focus:border-transparent"
           />
-          <button className="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+          <button className="bg-blue-900 text-white px-6 py-3  font-semibold hover:bg-blue-900 transition-colors">
             Search
           </button>
         </div>
@@ -113,7 +113,7 @@ export default function SearchSection({ initialVolumes }: SearchSectionProps) {
                       className="border-2 border-gray-200 bg-gray-50 rounded-xl p-6 hover:shadow-md transition-all"
                     >
                       <h4 className="text-lg font-bold text-gray-900 mb-2">
-                        Issue {issue.issueNumber}
+                         {issue.issueNumber}
                       </h4>
                       <p className="text-sm text-gray-600 mb-1">{issue.period}</p>
                       {/* <p className="text-xs text-gray-500 mb-3">
@@ -124,8 +124,8 @@ export default function SearchSection({ initialVolumes }: SearchSectionProps) {
                       </p>
 
                       <div className="flex gap-2">
-                        <Link href={`/pages/Archives/issue/${issue.id}`} className="flex-1">
-                          <button className="w-full bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors">
+                        <Link href={`/journal/international-journal-of-information-management/pages/Archives/issue/${issue.id}`} className="flex-1">
+                          <button className="w-full bg-blue-900 text-white px-4 py-2  text-sm font-medium hover:bg-blue-900 transition-colors">
                             View Issue
                           </button>
                         </Link>

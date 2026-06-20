@@ -23,14 +23,12 @@ export default function PartnerJournalsSection() {
                 {/* Placeholder for journal cover – replace src with real image */}
                 <div className="w-32 h-40 bg-white rounded shadow-md flex items-center justify-center mb-3">
                   <span className="text-blue-700 font-bold text-sm px-2 text-center">
-                    IJIM
-                    <br />
-                    Data Insights
+                   <img src="/logo.jpg" alt="IJIM Data Insights" className="w-full h-full object-cover" />
                   </span>
                 </div>
 
                 <h3 className="text-lg font-semibold text-gray-900 mb-1">
-                  International Journal of Information Management Data Insights
+                  Journal of Engineering Data Insights
                 </h3>
 
                 <div className="flex items-center gap-2 text-sm text-gray-600">

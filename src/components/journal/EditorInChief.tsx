@@ -28,7 +28,7 @@ export default function EditorInChief() {
             {/* Replace with actual image URL when available */}
             {/* Example: <img src="https://example.com/michael-chau.jpg" alt="Michael Chau" className="w-full h-full object-cover" /> */}
             <div className="w-full h-full flex items-center justify-center text-gray-500 text-xs text-center bg-gray-200">
-              Photo
+              <img src="/servlet.jpeg" alt="Michael Chau" className="w-full h-full object-cover" />
             </div>
           </div>
 

@@ -105,7 +105,8 @@ export async function GET(req: NextRequest) {
         createdAt: 'desc',
       },
     });
-
+    console.log("all volumes",volumes);
+    
     return success("Volumes fetched successfully", JSON.stringify(volumes));
   } catch (err: unknown) {
     console.error("[GET /api/volumes]", err);
