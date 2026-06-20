@@ -4,9 +4,10 @@ import { prisma } from "@/lib/prisma";
 import path from "path";
 import fs from "fs/promises";
 import { v4 as uuidv4 } from "uuid";
+import { getUploadDirectory } from "@/lib/upload-storage";
 
 // Directory where uploaded issue cover images will be saved
-const UPLOAD_DIR = path.join(process.cwd(), "public/uploads/issues");
+const UPLOAD_DIR = getUploadDirectory("issues");
 
 import { getServerSession } from "next-auth"; 
 

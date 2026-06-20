@@ -664,8 +664,12 @@ import fs from "fs/promises";
 import { v4 as uuidv4 } from "uuid";
 import bcrypt from "bcryptjs";
 import { getServerSession } from "next-auth";
+import {
+  getUploadDirectory,
+  getUploadPathFromUrl,
+} from "@/lib/upload-storage";
 
-const UPLOAD_DIR = path.join(process.cwd(), "public/uploads/papers");
+const UPLOAD_DIR = getUploadDirectory("papers");
 
 async function deleteFileIfExists(filePath: string) {
   try {
@@ -917,7 +921,7 @@ export async function PATCH(request: NextRequest) {
       updateData.pdfUrl = `/uploads/papers/${filename}`;
 
       if (current.pdfUrl) {
-        await deleteFileIfExists(path.join(process.cwd(), "public", current.pdfUrl));
+        await deleteFileIfExists(getUploadPathFromUrl(current.pdfUrl));
       }
     }
 
@@ -929,11 +933,11 @@ export async function PATCH(request: NextRequest) {
       updateData.imageUrl = `/uploads/papers/${filename}`;
 
       if (current.imageUrl) {
-        await deleteFileIfExists(path.join(process.cwd(), "public", current.imageUrl));
+        await deleteFileIfExists(getUploadPathFromUrl(current.imageUrl));
       }
     } else if (clearImage === "null" && current.imageUrl) {
       updateData.imageUrl = null;
-      await deleteFileIfExists(path.join(process.cwd(), "public", current.imageUrl));
+      await deleteFileIfExists(getUploadPathFromUrl(current.imageUrl));
     }
 
     const updated = await prisma.paper.update({
@@ -972,10 +976,10 @@ export async function DELETE(request: NextRequest) {
     }
 
     if (paper.pdfUrl) {
-      await deleteFileIfExists(path.join(process.cwd(), "public", paper.pdfUrl));
+      await deleteFileIfExists(getUploadPathFromUrl(paper.pdfUrl));
     }
     if (paper.imageUrl) {
-      await deleteFileIfExists(path.join(process.cwd(), "public", paper.imageUrl));
+      await deleteFileIfExists(getUploadPathFromUrl(paper.imageUrl));
     }
 
     await prisma.paper.delete({ where: { id } });

@@ -2,6 +2,7 @@
 import path from "path";
 import fs from "fs/promises";
 import { v4 as uuidv4 } from "uuid";
+import { getUploadDirectory } from "@/lib/upload-storage";
 
 /**
  * Saves the uploaded file (PDF) to a local folder and returns the file key and public URL.
@@ -14,8 +15,7 @@ export async function uploadFileToS3(
   file: File,
   folder: string = "papers"
 ): Promise<{ key: string; url: string }> {
-  // Define base upload directory (inside public/ so it's statically served by Next.js)
-  const uploadDir = path.join(process.cwd(), "public", "uploads", folder);
+  const uploadDir = getUploadDirectory(folder);
 
   // Ensure the directory exists
   await fs.mkdir(uploadDir, { recursive: true });
@@ -58,7 +58,7 @@ export async function uploadDataUrlImage(
   const contentType = matches[1];
   const ext = contentType.split("/")[1] || "png";
 
-  const uploadDir = path.join(process.cwd(), "public", "uploads", folder);
+  const uploadDir = getUploadDirectory(folder);
   await fs.mkdir(uploadDir, { recursive: true });
 
   const fileName = `${uuidv4()}.${ext}`;
