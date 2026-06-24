@@ -23,6 +23,18 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'Sciencedirect' }],
 
+  icons: {
+    icon: [
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+    ],
+    shortcut: [
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+    ],
+    apple: [
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+    ],
+  },
+
   openGraph: {
     title: 'The National Medical Journal of India',
     description:
@@ -41,6 +53,8 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml" />
       </head>
 
       <body className="antialiased [font-family:Arial,Helvetica,sans-serif]">
