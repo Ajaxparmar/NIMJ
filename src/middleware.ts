@@ -203,14 +203,14 @@ export default withAuth(
       const allowedRoles = ["ADMIN", "SUPER_ADMIN"];
 
       if (!allowedRoles.includes(token.role as string)) {
-        const url = new URL("/journal/international-journal-of-information-management/pages/my-papers", request.url);
+        const url = new URL("/journal/the-national-medical-journal-of-india/pages/my-papers", request.url);
         url.searchParams.set("message", "admin_only");
         return NextResponse.redirect(url);
       }
     }
 
     // ── My papers protection ───────────────────────────────────
-    if (pathname.startsWith("/journal/international-journal-of-information-management/pages/my-papers")) {
+    if (pathname.startsWith("/journal/the-national-medical-journal-of-india/pages/my-papers")) {
       if (!token) {
         const url = new URL("/", request.url);
         url.searchParams.set("message", "login_required");
@@ -231,7 +231,7 @@ export const config = {
   matcher: [
     "/admin",
     "/admin/:path*",
-    "/journal/international-journal-of-information-management/pages/my-papers",
-    "/journal/international-journal-of-information-management/pages/my-papers/:path*",
+    "/journal/the-national-medical-journal-of-india/pages/my-papers",
+    "/journal/the-national-medical-journal-of-india/pages/my-papers/:path*",
   ],
 };

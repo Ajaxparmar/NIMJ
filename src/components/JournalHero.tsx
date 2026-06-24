@@ -2,7 +2,7 @@ export default function JournalHero() {
     return (
       <div className="py-10 border-b">
         <h1 className="text-4xl font-bold text-gray-900">
-          International Journal of Information Management
+          The National Medical Journal of India
         </h1>
         
         <div className="mt-4 flex flex-wrap items-center gap-6 text-sm">

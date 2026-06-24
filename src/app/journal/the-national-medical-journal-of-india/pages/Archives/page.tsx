@@ -155,7 +155,7 @@ export default async function ArchivesPage() {
             <h1 className="text-xl md:text-xl font-bold text-gray-900">Archives</h1>
           </div>
           <p className="text-xl text-gray-600 leading-relaxed">
-            Browse all published issues of the International Journal of Information Management
+            Browse all published issues of The National Medical Journal of India
           </p>
         </div>
 

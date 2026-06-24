@@ -195,7 +195,7 @@ function IssueCard({ issue, isSpecial = false }: { issue: Issue; isSpecial?: boo
       </p>
 
       <div className="flex gap-3">
-        <Link href={`/journal/international-journal-of-information-management/pages/Archives/issue/${issue.id}`} className="flex-1">
+        <Link href={`/journal/the-national-medical-journal-of-india/pages/Archives/issue/${issue.id}`} className="flex-1">
           <button className={`w-full py-2 px-4 rounded-lg text-sm font-medium ${
             isSpecial ? 'bg-blue-600 hover:bg-blue-700' : 'bg-blue-600 hover:bg-blue-700'
           } text-white`}>

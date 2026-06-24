@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation';
 
 export default function OldJournalPage() {
-  redirect('/journal/international-journal-of-information-management/pages');
+  redirect('/journal/the-national-medical-journal-of-india/pages');
 }

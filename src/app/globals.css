@@ -121,5 +121,111 @@
   }
   body {
     @apply bg-background text-foreground;
+    color: #2f2925;
+    background: #f5f9fc;
+  }
+}
+
+@layer components {
+  .journal-page {
+    --journal-blue: #145b8f;
+    --journal-blue-dark: #0d4169;
+    --journal-blue-soft: #dceaf4;
+    --journal-ink: #2f2925;
+    --journal-muted: #706861;
+    --journal-paper: #fffdf9;
+    --journal-canvas: #f5f9fc;
+    --journal-line: #b8ccd9;
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: var(--journal-ink);
+    background:
+      radial-gradient(circle at 8% 4%, rgba(20, 91, 143, 0.07), transparent 20rem),
+      var(--journal-canvas);
+  }
+
+  .journal-container {
+    width: min(1180px, calc(100% - 2rem));
+    margin-inline: auto;
+  }
+
+  .journal-serif {
+    font-family: Georgia, "Times New Roman", serif;
+  }
+
+  .journal-section {
+    padding-block: 4.5rem;
+    border-top: 1px solid var(--journal-line);
+  }
+
+  .journal-kicker {
+    color: var(--journal-blue);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .journal-heading {
+    margin-top: 0.45rem;
+    color: var(--journal-ink);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.08;
+  }
+
+  .journal-link {
+    color: var(--journal-blue);
+    text-decoration-color: rgba(20, 91, 143, 0.35);
+    text-underline-offset: 0.18em;
+  }
+
+  .journal-link:hover {
+    color: var(--journal-blue-dark);
+    text-decoration-line: underline;
+  }
+
+  .journal-button {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.15rem;
+    border: 1px solid var(--journal-blue);
+    background: var(--journal-blue);
+    color: white;
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    transition: 160ms ease;
+  }
+
+  .journal-button:hover {
+    border-color: var(--journal-blue-dark);
+    background: var(--journal-blue-dark);
+  }
+
+  .journal-button-secondary {
+    border-color: var(--journal-line);
+    background: transparent;
+    color: var(--journal-ink);
+  }
+
+  .journal-button-secondary:hover {
+    border-color: var(--journal-blue);
+    background: var(--journal-blue-soft);
+    color: var(--journal-blue-dark);
+  }
+
+  @media (max-width: 640px) {
+    .journal-container {
+      width: min(100% - 1.25rem, 1180px);
+    }
+
+    .journal-section {
+      padding-block: 3.25rem;
+    }
   }
 }

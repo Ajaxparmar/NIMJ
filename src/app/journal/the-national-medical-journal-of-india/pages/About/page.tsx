@@ -13,7 +13,7 @@ export default function AboutPage() {
           About the Journal
         </h1>
         <p className="text-xl text-gray-600 mb-12">
-          International Journal of Information Management (IJIM)
+          The National Medical Journal of India (NMJI)
         </p>
 
         {/* Aims and Scope */}
@@ -23,7 +23,7 @@ export default function AboutPage() {
           </h2>
           <div className="text-gray-700 leading-relaxed space-y-6 text-lg">
             <p>
-              The <strong>International Journal of Information Management (IJIM)</strong> is a leading outlet for high-impact research in the field of information management. It embraces an inclusive range of topics, levels of analysis, and perspectives, reflecting all facets of information management globally.
+              <strong>The National Medical Journal of India (NMJI)</strong> is a peer-reviewed medical journal committed to publishing high-quality articles in health and general medicine.
             </p>
 
             <p>The journal focuses on:</p>
@@ -49,7 +49,7 @@ export default function AboutPage() {
             </ul>
 
             <p>
-              By covering this broad spectrum of topics, IJIM provides a comprehensive forum for both theoretical advances and practical insights into contemporary information systems in business contexts.
+              By covering this broad spectrum of topics, NMJI provides a comprehensive forum for theoretical advances and practical insights in health and general medicine.
             </p>
           </div>
         </section>
@@ -61,7 +61,7 @@ export default function AboutPage() {
           </h2>
           <div className="text-gray-700 leading-relaxed space-y-6 text-lg">
             <p>
-              IJIM is committed to the highest standards of academic rigor and scholarly contribution, publishing only work that is innovative, insightful, and rigorously developed. Specifically:
+              NMJI is committed to the highest standards of academic rigor and scholarly contribution, publishing only work that is innovative, insightful, and rigorously developed. Specifically:
             </p>
 
             <ul className="list-disc pl-6 space-y-4">
@@ -122,7 +122,7 @@ export default function AboutPage() {
               A Leading Outlet for Cutting-Edge Scholarship
             </p>
             <p>
-              As a premier journal in information systems and information management, IJIM aspires to publish only the highest quality scholarship in the discipline. We are dedicated to maintaining a rigorous peer-review process and upholding ethical publication standards to ensure excellence and integrity in the research we disseminate. The journal seeks out groundbreaking and forward-looking studies that push the boundaries of current knowledge and explore emerging frontiers in information systems research. Our goal is to remain at the forefront of the field, by attracting influential research that will set scholarly agendas and guide future inquiry. In line with this goal, IJIM promotes innovative and theory-driven research that is also relevant and insightful for global audiences of scholars. Through its broad scope and unwavering commitment to rigor, IJIM positions itself as a premier venue for cutting-edge IS research. We invite authors to submit their best work to IJIM, confident that our journal provides an authoritative platform to advance the state of knowledge and practice in information systems and to shape the future direction of the field.
+              As a premier journal in health and general medicine, NMJI aspires to publish high-quality scholarship and clinically relevant research. We are dedicated to maintaining a rigorous peer-review process and upholding ethical publication standards to ensure excellence and integrity in the work we disseminate. The journal welcomes thoughtful, forward-looking studies that advance medical knowledge and improve health practice. We invite authors to submit their best work to NMJI, confident that our journal provides an authoritative platform for meaningful medical scholarship.
             </p>
           </div>
         </section>
@@ -134,7 +134,7 @@ export default function AboutPage() {
           </h2>
           <div className="text-gray-700 leading-relaxed space-y-6 text-lg">
             <p>
-              <strong>International Journal of Information Management</strong> is committed to research transparency and reproducibility through its Open Data policy. Authors are required to:
+              <strong>The National Medical Journal of India</strong> is committed to research transparency and reproducibility through its Open Data policy. Authors are required to:
             </p>
 
             <ul className="list-disc pl-6 space-y-3">

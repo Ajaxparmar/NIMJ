@@ -261,13 +261,13 @@ export default function ScopePage() {
               </p>
               <div className="space-y-2">
                 <a
-                  href="/journal/international-journal-of-information-management/pages/Submit"
+                  href="/journal/the-national-medical-journal-of-india/pages/Submit"
                   className="block bg-blue-600 text-white text-center px-4 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors"
                 >
                   Submit Paper
                 </a>
                 <a
-                  href="/journal/international-journal-of-information-management/pages/Scope/author-guidelines"
+                  href="/journal/the-national-medical-journal-of-india/pages/Scope/author-guidelines"
                   className="block bg-gray-200 text-gray-700 text-center px-4 py-3 rounded-lg font-semibold hover:bg-gray-300 transition-colors"
                 >
                   Author Guidelines

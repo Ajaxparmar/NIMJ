@@ -21,7 +21,7 @@ export default function SettingsPage() {
             <CardContent className="space-y-4">
               <div className="grid gap-2">
                 <Label htmlFor="journalName">Journal Name</Label>
-                <Input id="journalName" defaultValue="International Journal of Information Management" />
+                <Input id="journalName" defaultValue="The National Medical Journal of India" />
               </div>
               <div className="grid gap-2">
                 <Label htmlFor="doiPrefix">DOI Prefix</Label>

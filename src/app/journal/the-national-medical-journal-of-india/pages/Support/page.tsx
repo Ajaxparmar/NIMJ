@@ -325,13 +325,13 @@ export default function SupportPage() {
                 <a href="/pages/Scope/author-guidelines" className="block text-blue-600 hover:text-blue-800 hover:bg-blue-50 px-3 py-2 rounded-lg transition-colors">
                   → Author Guidelines
                 </a>
-                <a href="/journal/international-journal-of-information-management/pages/Submit" className="block text-blue-600 hover:text-blue-800 hover:bg-blue-50 px-3 py-2 rounded-lg transition-colors">
+                <a href="/journal/the-national-medical-journal-of-india/pages/Submit" className="block text-blue-600 hover:text-blue-800 hover:bg-blue-50 px-3 py-2 rounded-lg transition-colors">
                   → Submit Paper
                 </a>
-                <a href="/journal/international-journal-of-information-management/pages/Editorial" className="block text-blue-600 hover:text-blue-800 hover:bg-blue-50 px-3 py-2 rounded-lg transition-colors">
+                <a href="/journal/the-national-medical-journal-of-india/pages/Editorial" className="block text-blue-600 hover:text-blue-800 hover:bg-blue-50 px-3 py-2 rounded-lg transition-colors">
                   → Editorial Policies
                 </a>
-                <a href="/journal/international-journal-of-information-management/pages/Editorial" className="block text-blue-600 hover:text-blue-800 hover:bg-blue-50 px-3 py-2 rounded-lg transition-colors">
+                <a href="/journal/the-national-medical-journal-of-india/pages/Editorial" className="block text-blue-600 hover:text-blue-800 hover:bg-blue-50 px-3 py-2 rounded-lg transition-colors">
                   → Publication Ethics
                 </a>
               </div>

@@ -124,7 +124,7 @@ export default function SearchSection({ initialVolumes }: SearchSectionProps) {
                       </p>
 
                       <div className="flex gap-2">
-                        <Link href={`/journal/international-journal-of-information-management/pages/Archives/issue/${issue.id}`} className="flex-1">
+                        <Link href={`/journal/the-national-medical-journal-of-india/pages/Archives/issue/${issue.id}`} className="flex-1">
                           <button className="w-full bg-blue-900 text-white px-4 py-2  text-sm font-medium hover:bg-blue-900 transition-colors">
                             View Issue
                           </button>

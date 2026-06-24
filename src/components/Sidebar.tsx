@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import Image from 'next/image';
 import { Bell, FileText, Lock, Database } from 'lucide-react';
 import Link from 'next/link';
 import { signIn, useSession, signOut } from 'next-auth/react';
@@ -86,9 +85,9 @@ export default function Sidebar() {
             sessionData?.user?.role === "ADMIN" ||
             sessionData?.user?.role === "SUPER_ADMIN"
           ) {
-            router.push("/journal/international-journal-of-information-management/admin/users");
+            router.push("/journal/the-national-medical-journal-of-india/admin/users");
           } else {
-            router.push("/journal/international-journal-of-information-management/pages/my-papers");
+            router.push("/journal/the-national-medical-journal-of-india/pages/my-papers");
           }
 
 
@@ -146,7 +145,7 @@ export default function Sidebar() {
                 </Link>
               ) : (
                 <Link
-                  href="/journal/international-journal-of-information-management/pages/my-papers"
+                  href="/journal/the-national-medical-journal-of-india/pages/my-papers"
                   className="block w-full bg-blue-900 text-white py-2  font-semibold hover:bg-blue-900 transition-colors duration-200 text-center"
                 >
                   My Papers
@@ -211,18 +210,6 @@ export default function Sidebar() {
 
 
       </div>
-      <div className="mt-4 text-center w-full p-4 bg-white rounded-2xl shadow-lg">
-        <Image
-          src="/logo.jpg"
-          alt="Logo"
-          className="mx-auto w-full h-auto object-contain rounded-lg"
-          width={196}
-          height={196}
-        />
-      </div>
-
-
-
     </aside>
   );
 }

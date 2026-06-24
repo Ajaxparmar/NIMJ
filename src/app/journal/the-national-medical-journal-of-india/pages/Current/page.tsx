@@ -245,7 +245,7 @@
 //               The latest issue is still being prepared or no data available from API.
 //             </p>
 //             <Link
-//               href="/journal/international-journal-of-information-management/pages/Archives"
+//               href="/journal/the-national-medical-journal-of-india/pages/Archives"
 //               className="inline-flex bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700"
 //             >
 //               Browse Archives
@@ -388,7 +388,7 @@ export default async function CurrentPage() {
                           </p>
 
                           <div className="flex gap-2">
-                            <Link href={`/journal/international-journal-of-information-management/pages/Archives/issue/${issue.id}`} className="flex-1">
+                            <Link href={`/journal/the-national-medical-journal-of-india/pages/Archives/issue/${issue.id}`} className="flex-1">
                               <button className="w-full bg-blue-900 text-white px-4 py-2  text-sm font-medium hover:bg-blue-700 transition-colors">
                                 View Issue
                               </button>

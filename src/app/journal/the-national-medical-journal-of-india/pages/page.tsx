@@ -1,6 +1,5 @@
 import JournalHeader from '@/components/journal/Header';
 import JournalHero from '@/components/journal/Hero';
-import EditorInChief from '@/components/journal/EditorInChief';
 import ArticlesSection from '@/components/journal/ArticlesSection';
 import MoreFromJournal from '@/components/journal/MoreFromJournal';
 import SpecialIssuesSection from '@/components/journal/SpecialIssues';
@@ -11,17 +10,15 @@ import Footer from '@/components/Footer';
 
 export default function JournalPage() {
   return (
-    <>
+    <div className="journal-page">
       <JournalHeader />
       <JournalHero />
-      <EditorInChief />
-      <ArticlesSection></ArticlesSection>
-      <MoreFromJournal></MoreFromJournal>
-      <SpecialIssuesSection></SpecialIssuesSection>
-      <Partnerjournals></Partnerjournals>
-      <JournalFooter></JournalFooter>
-      <Footer></Footer>
-      {/* Rest of your page content */}
-    </>
+      <ArticlesSection />
+      <MoreFromJournal />
+      <SpecialIssuesSection />
+      <Partnerjournals />
+      <JournalFooter />
+      <Footer />
+    </div>
   );
 }

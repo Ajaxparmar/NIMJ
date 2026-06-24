@@ -1,112 +1,62 @@
-// components/journal/MoreFromJournal.tsx
 'use client';
 
 import { useState } from 'react';
-import { ExternalLink } from 'lucide-react';
+import { ArrowRight, BrainCircuit, Telescope } from 'lucide-react';
 
 export default function MoreFromJournal() {
   const [activeTab, setActiveTab] = useState('news');
 
   return (
-    <section className="py-12 bg-white border-t border-gray-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Title */}
-        <h2 className="text-3xl font-bold text-gray-900 mb-6">
-          More from International Journal of Information Management
-        </h2>
+    <section className="journal-section bg-[#f5f9fc]">
+      <div className="journal-container">
+        <p className="journal-kicker">Updates &amp; opportunities</p>
+        <h2 className="journal-heading max-w-3xl">More from The National Medical Journal of India</h2>
 
-        {/* Tabs: News / Conferences */}
-        <div className="border-b border-gray-300 mb-8">
-          <div className="flex gap-8 text-sm font-medium">
+        <div className="mt-8 flex gap-7 border-b border-[#b8ccd9] text-sm font-bold">
+          {['news', 'conferences'].map((tab) => (
             <button
-              onClick={() => setActiveTab('news')}
-              className={`pb-3 px-1 transition-colors ${
-                activeTab === 'news'
-                  ? 'text-blue-700 border-b-2 border-blue-700 font-semibold'
-                  : 'text-gray-600 hover:text-blue-700'
-              }`}
+              key={tab}
+              onClick={() => setActiveTab(tab)}
+              className={`pb-3 capitalize ${activeTab === tab ? 'border-b-2 border-[#145b8f] text-[#145b8f]' : 'text-[#706861]'}`}
             >
-              News
+              {tab}
             </button>
-            <button
-              onClick={() => setActiveTab('conferences')}
-              className={`pb-3 px-1 transition-colors ${
-                activeTab === 'conferences'
-                  ? 'text-blue-700 border-b-2 border-blue-700 font-semibold'
-                  : 'text-gray-600 hover:text-blue-700'
-              }`}
-            >
-              Conferences
-            </button>
-          </div>
+          ))}
         </div>
 
-        {/* News Content (active by default) */}
-        {activeTab === 'news' && (
-          <div className="space-y-8">
-            {/* News Item */}
-            <div>
-              <p className="text-sm text-gray-600 mb-2">4 September 2025</p>
-              <h3 className="text-xl font-semibold text-blue-700 hover:underline mb-3">
-                <a href="#" className="cursor-pointer">
-                  International Journal of Information Management 2024 Best Paper Award Recipients
+        <div className="min-h-32 py-7">
+          {activeTab === 'news' ? (
+            <article className="grid gap-3 sm:grid-cols-[150px_minmax(0,1fr)]">
+              <p className="text-sm text-[#706861]">4 September 2025</p>
+              <h3 className="journal-serif max-w-3xl text-xl font-bold leading-snug">
+                <a href="#" className="journal-link">
+                  The National Medical Journal of India 2024 Best Paper Award Recipients
                 </a>
               </h3>
-            </div>
+            </article>
+          ) : (
+            <p className="text-[#706861]">No conferences listed at the moment. Check back later for updates.</p>
+          )}
+        </div>
 
-            {/* View all news button */}
-            {/* <div className="mt-6">
-              <a
-                href="https://www.sciencedirect.com/journal/international-journal-of-information-management/news"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center px-6 py-3 bg-blue-700 text-white font-medium rounded hover:bg-blue-800 transition-colors"
-              >
-                View all news
+        <div className="grid gap-5 md:grid-cols-2">
+          <article className="group flex items-center gap-6 border border-[#b8ccd9] bg-[#fffdf9] p-7">
+            <span className="grid h-16 w-16 shrink-0 place-items-center bg-[#dceaf4] text-[#145b8f]">
+              <Telescope className="h-8 w-8" strokeWidth={1.5} />
+            </span>
+            <div>
+              <p className="text-sm text-[#706861]">More opportunities to publish your research</p>
+              <a href="https://nmji.in/" target="_blank" rel="noopener noreferrer" className="journal-link mt-2 inline-flex items-center gap-2 font-bold">
+                Browse open Calls for Papers <ArrowRight className="h-4 w-4" />
               </a>
-            </div> */}
-          </div>
-        )}
-
-        {/* Conferences placeholder (you can expand later) */}
-        {activeTab === 'conferences' && (
-          <div className="text-gray-600">
-            <p>No conferences listed at the moment.</p>
-            <p className="mt-2">Check back later or visit the journal website for updates.</p>
-          </div>
-        )}
-
-        {/* Promotional Blocks - Browse open Calls for Papers */}
-        <div className="mt-16 grid md:grid-cols-2 gap-10">
-          {/* Left: Telescope icon block */}
-          <div className="flex flex-col items-center text-center bg-gray-50 p-8 rounded-lg border border-gray-200">
-            {/* Telescope icon placeholder (you can replace with SVG or image) */}
-            <div className="w-24 h-24 mb-6 bg-blue-100 rounded-full flex items-center justify-center">
-              <span className="text-5xl">🔭</span> {/* or use real SVG */}
             </div>
-            <h3 className="text-xl font-bold text-gray-900 mb-3">
-              More opportunities to publish your research:
-            </h3>
-            <a
-              href="https://www.sciencedirect.com/journal/international-journal-of-information-management/call-for-papers"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-blue-700 hover:underline font-medium text-lg"
-            >
-              Browse open Calls for Papers
-            </a>
-          </div>
-
-          {/* Right: Network graph icon block */}
-          <div className="flex flex-col items-center text-center bg-gray-50 p-8 rounded-lg border border-gray-200">
-            {/* Network / brain / connectivity icon placeholder */}
-            <div className="w-24 h-24 mb-6 bg-orange-100 rounded-full flex items-center justify-center">
-              <span className="text-5xl">🧠</span> {/* or real SVG */}
-            </div>
-            <p className="text-gray-700">
-              Discover more publishing opportunities with related journals and special issues.
-            </p>
-          </div>
+          </article>
+          <article className="flex items-center gap-6 border border-[#b8ccd9] bg-[#fffdf9] p-7">
+            <span className="grid h-16 w-16 shrink-0 place-items-center bg-[#dceaf4] text-[#145b8f]">
+              <BrainCircuit className="h-8 w-8" strokeWidth={1.5} />
+            </span>
+            <p className="leading-7 text-[#574e48]">Discover more publishing opportunities with related journals and special issues.</p>
+          </article>
         </div>
       </div>
     </section>

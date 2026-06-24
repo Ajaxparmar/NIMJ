@@ -22,14 +22,14 @@ export default function JournalInsightsPage() {
             <h2 className="text-2xl font-bold text-gray-900 mb-4">Aims & scope</h2>
             <div className="text-gray-700 leading-relaxed space-y-4">
               <p>
-                The <strong>International Journal of Information Management</strong> is a leading outlet for high-impact research in the information systems (IS) field. It embraces an inclusive range of topics, levels of analysis, and perspectives, reflecting all facets of information systems globally.
+                <strong>The National Medical Journal of India</strong> is a peer-reviewed medical journal focused on high-quality research, reviews, and commentary across health and general medicine.
               </p>
               <p>
                 The journal focuses on:
               </p>
               {/* You can add bullet list here if you want the full scope text from previous messages */}
               <Link
-                href="https://www.sciencedirect.com/journal/international-journal-of-information-management/about/aims-and-scope"
+                href="https://nmji.in/"
                 className="text-blue-600 hover:underline font-medium"
                 target="_blank"
                 rel="noopener noreferrer"

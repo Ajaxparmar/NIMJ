@@ -258,7 +258,7 @@ export default function GuideForAuthors() {
             <li>Organizationally contextualized ethical, social, and policy issues arising in the digital era (data privacy, security, sustainability, digital inclusion).</li>
           </UL>
           <P><strong>Theoretical and Methodological Rigor</strong></P>
-          <P>IJIM is committed to the highest standards of academic rigor, publishing only work that is innovative, insightful, and rigorously developed. We seek papers that make strong academic contributions, whether by building new theory or significantly extending existing frameworks.</P>
+          <P>NMJI is committed to the highest standards of academic rigor, publishing only work that is innovative, insightful, and rigorously developed. We seek papers that make strong academic contributions, whether by building new theory or significantly extending existing frameworks.</P>
           <P><strong>We welcome submissions of the article types below —</strong></P>
           <P><strong>Research Articles</strong> — Full-length, theoretically grounded manuscripts that advance knowledge through rigorous conceptual development and empirical validation.</P>
           <P><strong>Research Methods Articles</strong> — Papers that introduce or refine methodologies, discuss innovations in data collection or analysis, or reflect on research design.</P>
