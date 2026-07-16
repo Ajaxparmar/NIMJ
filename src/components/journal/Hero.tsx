@@ -27,7 +27,7 @@ export default function JournalHero() {
         <div className="journal-container relative grid gap-10 py-12 md:grid-cols-[minmax(0,1fr)_250px] md:items-center md:py-16">
           <div className="max-w-3xl">
             <p className="journal-kicker">Welcome to IJMAR</p>
-            <h1 className="journal-serif mt-3 text-4xl font-bold leading-[1.05] text-[#2f2925] sm:text-5xl lg:text-6xl">
+            <h1 className="journal-serif mt-3 text-2xl font-bold leading-tight text-[#2f2925] sm:text-3xl lg:text-4xl">
               International Journal of Multidisciplinary Academic Review
             </h1>
             <p className="mt-5 max-w-2xl text-lg leading-8 text-[#574e48]">
