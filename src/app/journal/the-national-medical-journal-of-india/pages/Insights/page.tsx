@@ -3,8 +3,6 @@
 
 import Header from '@/components/journal/Header';
 import Footer from '@/components/JournalFooter';
-import Link from 'next/link';
-
 export default function JournalInsightsPage() {
   return (
     <div className="min-h-screen bg-white">
@@ -22,28 +20,23 @@ export default function JournalInsightsPage() {
             <h2 className="text-2xl font-bold text-gray-900 mb-4">Aims & scope</h2>
             <div className="text-gray-700 leading-relaxed space-y-4">
               <p>
-                <strong>The National Medical Journal of India</strong> is a peer-reviewed medical journal focused on high-quality research, reviews, and commentary across health and general medicine.
+                <strong>International Journal of Multidisciplinary Academic Review (IJMAR)</strong> is a distinguished, double-blind peer-reviewed, open-access scholarly journal published quarterly from India.
               </p>
               <p>
-                The journal focuses on:
+                IJMAR welcomes original research papers, comprehensive review articles,
+                systematic literature reviews, case studies, short communications, book reviews,
+                and methodological papers from a wide spectrum of academic and professional
+                disciplines.
               </p>
-              {/* You can add bullet list here if you want the full scope text from previous messages */}
-              <Link
-                href="https://nmji.in/"
-                className="text-blue-600 hover:underline font-medium"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                View full aims & scope →
-              </Link>
             </div>
           </section>
 
           {/* ISSN */}
           <section className="pt-6">
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">ISSN : 0268-4012</h2>
-            <div className="text-gray-700">
-            
+            <h2 className="text-2xl font-bold text-gray-900 mb-4">ISSN</h2>
+            <div className="space-y-2 text-gray-700">
+              <p><strong>ISSN (Online):</strong> XXXX-XXXX</p>
+              <p><strong>ISSN (Print):</strong> XXXX-XXXX</p>
             </div>
           </section>
 
@@ -51,7 +44,10 @@ export default function JournalInsightsPage() {
           <section className="pt-6">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">Subject areas</h2>
             <p className="text-gray-700">
-              Management Information Systems, Organizational Behavior and Human Resource Management, Library and Information Sciences
+              Engineering, Computer Science, Artificial Intelligence, Management, Agriculture,
+              Medical Science, Pharmacy, Social Sciences, Law, Humanities, Environmental Science,
+              Mathematics, Data Science, Education, Nursing, Public Health, Psychology,
+              Architecture, Journalism, and Sustainability Science.
             </p>
           </section>
 
@@ -60,18 +56,18 @@ export default function JournalInsightsPage() {
             <h2 className="text-2xl font-bold text-gray-900 mb-4">Impact</h2>
             <div className="flex flex-col sm:flex-row sm:items-center gap-8 text-gray-700">
               <div className="flex items-center gap-4">
-                <div className="text-4xl font-bold text-blue-700">54.9</div>
+                <div className="text-4xl font-bold text-blue-700">25+</div>
                 <div>
-                  <div className="font-medium">CiteScore</div>
-                  <div className="text-sm text-gray-500">Highest in field</div>
+                  <div className="font-medium">Disciplines Covered</div>
+                  <div className="text-sm text-gray-500">Multidisciplinary scope</div>
                 </div>
               </div>
 
               <div className="flex items-center gap-4">
-                <div className="text-4xl font-bold text-blue-700">27.0</div>
+                <div className="text-4xl font-bold text-blue-700">50+</div>
                 <div>
-                  <div className="font-medium">Impact Factor</div>
-                  <div className="text-sm text-gray-500">5-year Impact Factor: 24.6</div>
+                  <div className="font-medium">Countries</div>
+                  <div className="text-sm text-gray-500">International readership</div>
                 </div>
               </div>
             </div>
@@ -85,16 +81,10 @@ export default function JournalInsightsPage() {
             <div className="mb-8">
               <h3 className="text-xl font-semibold text-gray-900 mb-3">Open Access</h3>
               <p className="text-gray-700 mb-2">
-                Article Publishing Charge (APC): <strong>USD 3,990</strong> (excluding taxes). The amount you pay may be reduced during submission if applicable.
+                IJMAR follows the Gold Open Access publishing model. Published articles are
+                freely available online immediately upon publication under the Creative Commons
+                Attribution 4.0 International (CC BY 4.0) license.
               </p>
-              <Link
-                href="https://www.elsevier.com/open-access"
-                className="text-blue-600 hover:underline text-sm"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Review this journal’s open access policy →
-              </Link>
             </div>
 
             {/* Subscription */}
@@ -111,25 +101,25 @@ export default function JournalInsightsPage() {
             <h2 className="text-2xl font-bold text-gray-900 mb-6">Publishing timeline</h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
               <div className="bg-gray-50 p-6 rounded-lg">
-                <div className="text-3xl font-bold text-blue-700 mb-2">2 days</div>
-                <p className="text-gray-600 text-sm">Submission to first decision</p>
+                <div className="text-3xl font-bold text-blue-700 mb-2">72 hrs</div>
+                <p className="text-gray-600 text-sm">Average initial response</p>
               </div>
 
               <div className="bg-gray-50 p-6 rounded-lg">
-                <div className="text-3xl font-bold text-blue-700 mb-2">66 days</div>
-                <p className="text-gray-600 text-sm">Submission to acceptance after review</p>
+                <div className="text-3xl font-bold text-blue-700 mb-2">4-6 Weeks</div>
+                <p className="text-gray-600 text-sm">Review timeline</p>
               </div>
 
               <div className="bg-gray-50 p-6 rounded-lg">
-                <div className="text-3xl font-bold text-blue-700 mb-2">228 days</div>
-                <p className="text-gray-600 text-sm">Submission to acceptance</p>
+                <div className="text-3xl font-bold text-blue-700 mb-2">4 Issues</div>
+                <p className="text-gray-600 text-sm">Per year</p>
               </div>
             </div>
 
             <div className="mt-8 text-center sm:text-left">
               <div className="inline-block bg-gray-50 px-6 py-4 rounded-lg">
-                <div className="text-3xl font-bold text-blue-700">9 days</div>
-                <p className="text-gray-600 text-sm">Acceptance to online publication</p>
+                <div className="text-3xl font-bold text-blue-700">100%</div>
+                <p className="text-gray-600 text-sm">Open access</p>
               </div>
             </div>
           </section>
@@ -137,12 +127,23 @@ export default function JournalInsightsPage() {
           {/* Abstracting and Indexing */}
           <section className="pt-6">
             <h2 className="text-2xl font-bold text-gray-900 mb-6">Abstracting and indexing</h2>
+            <p className="mb-5 leading-7 text-gray-700">
+              IJMAR is currently indexed and abstracted in leading academic databases and
+              repositories, while actively working towards Scopus, Web of Science (WoS/ESCI),
+              and UGC CARE List indexing.
+            </p>
             <ul className="list-disc pl-6 text-gray-700 space-y-2">
-              <li>Scopus</li>
-              <li>Social Sciences Citation Index (SSCI)</li>
-              <li>SCImago Journal Rank (SJR)</li>
-              <li>SNIP</li>
-              <li>Australian Business Deans Council (ABDC)</li>
+              <li>Google Scholar</li>
+              <li>Crossref (DOI Provider)</li>
+              <li>ROAD — Directory of Open Access Scholarly Resources</li>
+              <li>OpenAlex</li>
+              <li>ResearchBib</li>
+              <li>DRJI — Directory of Research Journals Indexing</li>
+              <li>CiteFactor</li>
+              <li>Dimensions</li>
+              <li>Semantic Scholar</li>
+              <li>BASE — Bielefeld Academic Search Engine</li>
+              <li>Target: Scopus | Web of Science | UGC CARE (In Progress)</li>
             </ul>
           </section>
         </div>

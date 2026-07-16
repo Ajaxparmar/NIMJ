@@ -47,8 +47,8 @@ export default function ExcelUploader() {
       setMessage(json.message);
       setStats(json.stats);
       setStatus("done");
-    } catch (err: any) {
-      setMessage(err.message);
+    } catch (err) {
+      setMessage(err instanceof Error ? err.message : "Upload failed");
       setStatus("error");
     }
   };

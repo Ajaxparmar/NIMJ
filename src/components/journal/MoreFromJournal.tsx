@@ -1,63 +1,40 @@
-'use client';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import Link from 'next/link';
 
-import { useState } from 'react';
-import { ArrowRight, BrainCircuit, Telescope } from 'lucide-react';
+const publishReasons = [
+  'Rigorous double-blind peer review ensuring quality and credibility',
+  'Fast and transparent editorial process with timely author communication',
+  'DOI assigned to every published article via Crossref',
+  'Open access — freely accessible to readers worldwide at no cost',
+  'Indexed in Google Scholar, Crossref, ROAD, ResearchBib, Dimensions, and more',
+  'Dedicated to achieving Scopus and Web of Science indexing',
+  'COPE-compliant publication ethics and editorial standards',
+  'Plagiarism-free publication with mandatory similarity checks',
+  'Certificate of publication provided to all authors',
+  'Wide international readership across 50+ countries',
+  'Affordable Article Processing Charges (APC) with waiver options',
+  'Prompt author support and editorial assistance',
+];
 
 export default function MoreFromJournal() {
-  const [activeTab, setActiveTab] = useState('news');
-
   return (
     <section className="journal-section bg-[#f5f9fc]">
       <div className="journal-container">
-        <p className="journal-kicker">Updates &amp; opportunities</p>
-        <h2 className="journal-heading max-w-3xl">More from The National Medical Journal of India</h2>
+        <p className="journal-kicker">Author benefits</p>
+        <h2 className="journal-heading max-w-3xl">Why Publish with IJMAR?</h2>
 
-        <div className="mt-8 flex gap-7 border-b border-[#b8ccd9] text-sm font-bold">
-          {['news', 'conferences'].map((tab) => (
-            <button
-              key={tab}
-              onClick={() => setActiveTab(tab)}
-              className={`pb-3 capitalize ${activeTab === tab ? 'border-b-2 border-[#145b8f] text-[#145b8f]' : 'text-[#706861]'}`}
-            >
-              {tab}
-            </button>
+        <div className="mt-8 grid gap-4 md:grid-cols-2">
+          {publishReasons.map((reason) => (
+            <div key={reason} className="flex gap-3 border border-[#d7e4ec] bg-[#fffdf9] p-4 leading-7">
+              <CheckCircle2 className="mt-1 h-5 w-5 shrink-0 text-[#145b8f]" />
+              <span>{reason}</span>
+            </div>
           ))}
         </div>
 
-        <div className="min-h-32 py-7">
-          {activeTab === 'news' ? (
-            <article className="grid gap-3 sm:grid-cols-[150px_minmax(0,1fr)]">
-              <p className="text-sm text-[#706861]">4 September 2025</p>
-              <h3 className="journal-serif max-w-3xl text-xl font-bold leading-snug">
-                <a href="#" className="journal-link">
-                  The National Medical Journal of India 2024 Best Paper Award Recipients
-                </a>
-              </h3>
-            </article>
-          ) : (
-            <p className="text-[#706861]">No conferences listed at the moment. Check back later for updates.</p>
-          )}
-        </div>
-
-        <div className="grid gap-5 md:grid-cols-2">
-          <article className="group flex items-center gap-6 border border-[#b8ccd9] bg-[#fffdf9] p-7">
-            <span className="grid h-16 w-16 shrink-0 place-items-center bg-[#dceaf4] text-[#145b8f]">
-              <Telescope className="h-8 w-8" strokeWidth={1.5} />
-            </span>
-            <div>
-              <p className="text-sm text-[#706861]">More opportunities to publish your research</p>
-              <a href="https://nmji.in/" target="_blank" rel="noopener noreferrer" className="journal-link mt-2 inline-flex items-center gap-2 font-bold">
-                Browse open Calls for Papers <ArrowRight className="h-4 w-4" />
-              </a>
-            </div>
-          </article>
-          <article className="flex items-center gap-6 border border-[#b8ccd9] bg-[#fffdf9] p-7">
-            <span className="grid h-16 w-16 shrink-0 place-items-center bg-[#dceaf4] text-[#145b8f]">
-              <BrainCircuit className="h-8 w-8" strokeWidth={1.5} />
-            </span>
-            <p className="leading-7 text-[#574e48]">Discover more publishing opportunities with related journals and special issues.</p>
-          </article>
-        </div>
+        <Link href="/journal/the-national-medical-journal-of-india/pages/Submit" className="journal-button mt-9 inline-flex">
+          Start submission <ArrowRight className="h-4 w-4" />
+        </Link>
       </div>
     </section>
   );

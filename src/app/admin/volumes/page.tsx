@@ -36,6 +36,7 @@ interface Volume {
   issues?: { id: string }[];
   isVisible: boolean;
   Archive: boolean;
+  showDownloadLink?: boolean;
 }
 
 export default function VolumesAdminPage() {
@@ -126,7 +127,7 @@ export default function VolumesAdminPage() {
       description: vol.description || "",
       isVisible: vol.isVisible,
       Archive: vol.Archive,
-      showDownloadLink: (vol as any).showDownloadLink ?? false,
+      showDownloadLink: vol.showDownloadLink ?? false,
     });
     setEditOpen(true);
   };
@@ -213,11 +214,11 @@ export default function VolumesAdminPage() {
           id: loadingToast,
         });
       }
-    } catch (err: any) {
+    } catch (err) {
       console.error("[handleDelete]", err);
 
       toast.error("Failed to delete volume", {
-        description: err.message || "Server or network error",
+        description: err instanceof Error ? err.message : "Server or network error",
         id: loadingToast,
       });
     }

@@ -32,10 +32,6 @@
 
   
 //   try {
-//     const res = await fetch('http://localhost:3002/api/latest-volume', {
-//       cache: 'no-store',
-//     });
- 
 //       console.log("start current");
 //     if (!res.ok) {
 //       console.error('Latest volume fetch failed:', res.status);
@@ -264,6 +260,9 @@ import Header from '@/components/journal/Header';
 import Footer from '@/components/JournalFooter';
 import { BookOpen, Calendar, Search, Download } from 'lucide-react';
 import Link from 'next/link';
+import { prisma } from '@/lib/prisma';
+
+export const dynamic = 'force-dynamic';
 
 interface Issue {
   id: string;
@@ -288,23 +287,43 @@ interface Volume {
 
 async function getCurrentVolume(): Promise<Volume | null> {
   try {
-    const res = await fetch('http://localhost:3002/api/latest-volume', {
-      cache: 'no-store',
+    const latestVolume = await prisma.volume.findFirst({
+      where: {
+        Archive: false,
+        isVisible: true,
+      },
+      include: {
+        issues: {
+          include: {
+            _count: {
+              select: { papers: true },
+            },
+          },
+          orderBy: { createdAt: 'desc' },
+        },
+        _count: {
+          select: { papers: true },
+        },
+      },
+      orderBy: [
+        { years: 'desc' },
+        { createdAt: 'desc' },
+      ],
     });
- 
-    if (!res.ok) {
-      console.error('Latest volume fetch failed:', res.statusText);
-      return null;
-    }
 
-    const json = await res.json();
-    console.log("json",json);
-    
-    if (json.success && json.data) {
-      return json.data as Volume;
-    }
+    if (!latestVolume) return null;
 
-    return null;
+    return {
+      ...latestVolume,
+      description: latestVolume.description ?? '',
+      issues: latestVolume.issues.map((issue) => ({
+        ...issue,
+        year: issue.year ?? 0,
+        period: issue.period ?? '',
+        description: issue.description ?? '',
+        imageUrl: issue.imageUrl ?? undefined,
+      })),
+    };
   } catch (error) {
     console.error('Error fetching current volume:', error);
     return null;

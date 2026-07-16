@@ -35,70 +35,87 @@ export default function SupportPage() {
 
   const faqCategories = [
     {
-      category: 'For Authors',
+      category: 'Frequently Asked Questions',
       questions: [
         {
-          q: 'How do I submit my manuscript?',
-          a: 'You can submit your manuscript through our online submission form or directly via email to editor@onlinelibrarywileys.com. Please ensure your manuscript follows our template guidelines.',
+          q: 'Q1. What types of manuscripts does IJMAR accept?',
+          a: 'IJMAR accepts original research articles, review articles, case studies, short communications, book reviews, and perspective/commentary articles from all multidisciplinary academic domains.',
         },
         {
-          q: 'What is the review process timeline?',
-          a: 'The initial review typically takes 2-3 weeks. If revisions are required, authors are usually given 4-6 weeks to address reviewer comments. The entire process from submission to decision typically takes 6-12 weeks.',
+          q: 'Q2. Is IJMAR a peer-reviewed journal?',
+          a: 'Yes. IJMAR is a double-blind peer-reviewed journal. All submitted manuscripts are independently reviewed by at least two subject-matter expert reviewers whose identities remain anonymous to the authors.',
         },
         {
-          q: 'What are the publication charges?',
-          a: 'The Article Processing Charge (APC) is USD 3710 or EUR 3090, payable only after your manuscript has been peer-reviewed and accepted for publication.',
+          q: 'Q3. Is IJMAR an Open Access journal?',
+          a: 'Yes. IJMAR is fully Open Access. All published articles are freely accessible online without subscription, registration, or any access fee, under the Creative Commons CC BY 4.0 license.',
         },
         {
-          q: 'Can I track my submission status?',
-          a: 'Yes, you will receive email updates at each stage of the review process. You can also contact our editorial office for status updates.',
-        },
-      ],
-    },
-    {
-      category: 'For Readers',
-      questions: [
-        {
-          q: 'Are all articles open access?',
-          a: 'Yes, all articles published in JEE are immediately available as open access under the CC BY 4.0 Creative Commons license. No subscription or registration is required to read or download articles.',
+          q: 'Q4. What is the publication frequency of IJMAR?',
+          a: 'IJMAR publishes four issues per year — in January, April, July, and October.',
         },
         {
-          q: 'How can I cite articles from your journal?',
-          a: 'Each article includes citation information and DOI. You can also use the "Cite" button on article pages to get formatted citations in various styles (APA, MLA, Chicago, etc.).',
+          q: 'Q5. What is the typical timeline from submission to publication?',
+          a: 'The average end-to-end timeline is 6-10 weeks, comprising desk screening (5-7 days), plagiarism check (3-5 days), peer review (3-4 weeks), revision (2-4 weeks), and production (2-4 weeks after APC payment).',
         },
         {
-          q: 'Can I set up alerts for new issues?',
-          a: 'Yes, you can subscribe to our RSS feed or email notifications to receive alerts when new issues are published.',
-        },
-      ],
-    },
-    {
-      category: 'Technical Issues',
-      questions: [
-        {
-          q: 'I cannot access a PDF. What should I do?',
-          a: 'Please ensure you have a PDF reader installed. If the problem persists, try clearing your browser cache or using a different browser. Contact our technical support if issues continue.',
+          q: 'Q6. What is the acceptable similarity index (plagiarism) threshold?',
+          a: 'IJMAR requires a similarity index of less than 15%, excluding references, bibliography, direct quotations, and boilerplate text. Manuscripts exceeding this threshold will be returned or rejected.',
         },
         {
-          q: 'The website is not loading properly.',
-          a: 'Try refreshing the page or clearing your browser cache. Our website works best with modern browsers like Chrome, Firefox, Safari, or Edge. If problems persist, contact our technical team.',
-        },
-      ],
-    },
-    {
-      category: 'Editorial Policies',
-      questions: [
-        {
-          q: 'What is your policy on plagiarism?',
-          a: 'We have a zero-tolerance policy on plagiarism. All submissions are checked using plagiarism detection software. Any detected plagiarism will result in immediate rejection and may lead to author sanctions.',
+          q: 'Q7. What referencing style does IJMAR follow?',
+          a: 'IJMAR recommends APA 7th Edition for social sciences, humanities, education, and management; and IEEE citation format for engineering, computer science, and technology manuscripts.',
         },
         {
-          q: 'Can I submit my manuscript to multiple journals?',
-          a: 'No, simultaneous submission to multiple journals is not permitted. Your manuscript must not be under consideration elsewhere when submitted to JEE.',
+          q: 'Q8. Is APC charged for all types of manuscripts?',
+          a: 'APC applies to research articles, review articles, and case studies. Book reviews and letters to the editor are published free of charge. APC is payable only upon acceptance — not at submission.',
         },
         {
-          q: 'What are your data sharing policies?',
-          a: 'We encourage authors to make their research data available. Please refer to our Editorial Policies page for detailed information on data sharing requirements.',
+          q: 'Q9. Is a fee waiver available?',
+          a: 'Yes. IJMAR offers full or partial APC waivers to researchers from low-income countries and early-career researchers facing financial constraints. Waiver requests should be submitted before or at the time of manuscript submission.',
+        },
+        {
+          q: 'Q10. What is the word limit for research articles?',
+          a: 'Research articles should be between 3,000 and 8,000 words, excluding references, tables, and figure captions.',
+        },
+        {
+          q: 'Q11. Can I submit a manuscript that is under review elsewhere?',
+          a: 'No. Concurrent submission of the same manuscript to more than one journal simultaneously is a serious ethical violation and will result in immediate rejection and blacklisting from IJMAR.',
+        },
+        {
+          q: 'Q12. Do all authors need to have an ORCID iD?',
+          a: 'ORCID iD is strongly recommended but not mandatory. Authors are encouraged to register at www.orcid.org and include their ORCID in the manuscript.',
+        },
+        {
+          q: 'Q13. Can I use AI writing tools to prepare my manuscript?',
+          a: 'AI tools may be used for grammar checking and language polishing. However, AI-generated content must be declared, and AI tools cannot be listed as authors. The intellectual responsibility for the manuscript remains solely with the human author(s).',
+        },
+        {
+          q: 'Q14. How do I check the status of my submitted manuscript?',
+          a: 'Authors can track manuscript status through the author portal on the IJMAR website or by emailing editor@ijmar.org with their manuscript reference number.',
+        },
+        {
+          q: 'Q15. Does IJMAR assign DOIs to all published articles?',
+          a: 'Yes. Every article published in IJMAR is assigned a unique Digital Object Identifier (DOI) via Crossref, ensuring permanent and stable online access and citation tracking.',
+        },
+        {
+          q: 'Q16. What databases index IJMAR?',
+          a: 'IJMAR is currently indexed in Google Scholar, Crossref, ROAD, OpenAlex, ResearchBib, DRJI, CiteFactor, Dimensions, Semantic Scholar, and BASE. The journal is actively working towards Scopus and Web of Science indexing.',
+        },
+        {
+          q: 'Q17. Can international authors submit manuscripts?',
+          a: 'Absolutely. IJMAR is an international journal welcoming submissions from researchers across all countries. The journal publishes manuscripts in English only.',
+        },
+        {
+          q: 'Q18. Do authors receive a publication certificate?',
+          a: 'Yes. All corresponding authors receive a digitally signed Certificate of Publication upon online publication of their accepted article.',
+        },
+        {
+          q: 'Q19. What happens if my paper is rejected?',
+          a: 'Authors receive detailed reviewer feedback with the rejection decision. Authors may submit a revised and significantly improved manuscript as a new submission after addressing the concerns raised. Resubmission of the same rejected manuscript without substantial revision will not be considered.',
+        },
+        {
+          q: 'Q20. How do I apply to become a reviewer for IJMAR?',
+          a: "Qualified researchers with a Ph.D. degree and a relevant publication record are invited to apply by emailing their CV and area of expertise to reviewers@ijmar.org. Accepted reviewers are listed in the journal's reviewer panel and recognized annually.",
         },
       ],
     },
@@ -108,9 +125,9 @@ export default function SupportPage() {
     {
       icon: Mail,
       title: 'Email',
-      detail: 'editor@onlinelibrarywileys.com',
+      detail: 'editor@ijmar.org',
       description: 'Best for general inquiries and submissions',
-      action: 'mailto:editor@onlinelibrarywileys.com',
+      action: 'mailto:editor@ijmar.org',
     },
     {
       icon: Phone,

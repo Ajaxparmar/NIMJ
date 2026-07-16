@@ -1860,8 +1860,8 @@ interface Issue {
   id: string;
   issueNumber: string;
   period?: string;
-  volume?: any;
-  year?: any;
+  volume?: { name?: string };
+  year?: string | number;
 }
 
 interface UploadedBy {
@@ -1917,8 +1917,8 @@ function PaginationControls({
     }
 
     pages.push(1);
-    let start = Math.max(2, currentPage - 1);
-    let end = Math.min(totalPages - 1, currentPage + 1);
+    const start = Math.max(2, currentPage - 1);
+    const end = Math.min(totalPages - 1, currentPage + 1);
     if (start > 2) pages.push("...");
     for (let i = start; i <= end; i++) pages.push(i);
     if (end < totalPages - 1) pages.push("...");
@@ -2887,7 +2887,7 @@ export default function PapersAdminPage() {
                 <div>
                   <Label>Visible to Public</Label>
                   <p className="text-sm text-muted-foreground">
-                    If disabled, paper won't appear on public pages
+                    If disabled, paper won&apos;t appear on public pages
                   </p>
                 </div>
                 <Switch

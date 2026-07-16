@@ -37,7 +37,7 @@ export async function POST(request: NextRequest) {
       defval: "",
       blankrows: false,
       raw: false,
-    }) as any[][];
+    }) as unknown[][];
 
     const dataRows = rawRows.slice(1);
 
@@ -69,7 +69,7 @@ export async function POST(request: NextRequest) {
 
       const volumeStr = volumeRaw ? String(volumeRaw).trim() : "";
       // Aggressive cleaning of issue number
-      let issueStr = issueRaw ? String(issueRaw).trim().replace(/\s+/g, " ") : "";
+      const issueStr = issueRaw ? String(issueRaw).trim().replace(/\s+/g, " ") : "";
 
       // Debug log – very important right now
       console.log(`Row ${i + 2} | Volume raw: "${volumeRaw}" → "${volumeStr}" | Issue raw: "${issueRaw}" → "${issueStr}" | Title: "${title.substring(0, 60)}..."`);
@@ -188,17 +188,17 @@ export async function POST(request: NextRequest) {
       message: `Processed ${stats.processed} rows`,
       stats,
     });
-  } catch (err: any) {
+  } catch (err) {
     console.error("[POST /api/upload/excel] Error:", err);
+    const details = err instanceof Error ? err.message : "Unknown error";
     return NextResponse.json(
       {
         success: false,
         error: "Failed to process Excel file",
-        details: err.message || "Unknown error",
+        details,
       },
       { status: 500 }
     );
   }
 }
-
 

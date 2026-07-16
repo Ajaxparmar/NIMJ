@@ -1,319 +1,376 @@
 import Header from '@/components/journal/Header';
 import Footer from '@/components/JournalFooter';
-import { Target, BookOpen, Users, Lightbulb, TrendingUp, Globe } from 'lucide-react';
+import { Target, TrendingUp } from 'lucide-react';
+
+const scopeDomains = [
+  {
+    title: '1. Engineering & Technology',
+    items: [
+      'Civil, Mechanical, Electrical, Electronics & Communication Engineering',
+      'Chemical Engineering, Industrial Engineering, Structural Engineering',
+      'Robotics, Automation, Control Systems, Mechatronics',
+      'Renewable Energy, Power Systems, Smart Grid Technology',
+      'Nanotechnology, Materials Science, Manufacturing Engineering',
+      'Transportation Engineering, Geotechnical Engineering',
+    ],
+  },
+  {
+    title: '2. Computer Science & Information Technology',
+    items: [
+      'Algorithms, Data Structures, Theoretical Computer Science',
+      'Software Engineering, System Architecture, Cloud Computing',
+      'Cybersecurity, Network Security, Cryptography',
+      'Human-Computer Interaction, Usability Engineering',
+      'Distributed Systems, Operating Systems, Embedded Computing',
+      'Internet of Things (IoT), Edge Computing, Quantum Computing',
+    ],
+  },
+  {
+    title: '3. Artificial Intelligence & Data Science',
+    items: [
+      'Machine Learning, Deep Learning, Neural Networks',
+      'Natural Language Processing (NLP), Computer Vision',
+      'Generative AI, Large Language Models (LLMs)',
+      'Big Data Analytics, Predictive Modelling, Data Mining',
+      'AI Ethics, Explainable AI (XAI), Responsible AI',
+      'Bioinformatics, Computational Biology, Health Informatics',
+    ],
+  },
+  {
+    title: '4. Management & Business Studies',
+    items: [
+      'Strategic Management, Organizational Behavior, Leadership',
+      'Human Resource Management, Industrial Relations',
+      'Marketing Management, Consumer Behavior, Brand Strategy',
+      'Financial Management, Investment Analysis, Corporate Finance',
+      'Supply Chain Management, Logistics, Operations Research',
+      'Entrepreneurship, Innovation Management, Start-up Ecosystems',
+      'International Business, Trade Policy, Global Management',
+    ],
+  },
+  {
+    title: '5. Agriculture & Allied Sciences',
+    items: [
+      'Crop Science, Agronomy, Soil Science, Plant Pathology',
+      'Horticulture, Floriculture, Precision Agriculture',
+      'Agricultural Economics, Farm Management, Rural Development',
+      'Food Science, Food Technology, Food Safety & Quality',
+      'Animal Husbandry, Veterinary Science, Fisheries',
+      'Climate-Smart Agriculture, Sustainable Farming',
+    ],
+  },
+  {
+    title: '6. Medical Science & Health Sciences',
+    items: [
+      'Clinical Medicine, Pathology, Radiology, Surgery',
+      'Cardiology, Oncology, Neurology, Endocrinology',
+      'Community Medicine, Epidemiology, Preventive Medicine',
+      'Medical Education, Clinical Research, Evidence-Based Medicine',
+      'Ayurveda, Homeopathy, Traditional Medicine',
+      'Telemedicine, Digital Health, Health Technology',
+    ],
+  },
+  {
+    title: '7. Pharmacy & Pharmaceutical Sciences',
+    items: [
+      'Pharmaceutical Chemistry, Drug Design & Discovery',
+      'Pharmacology, Toxicology, Clinical Pharmacy',
+      'Pharmaceutics, Drug Delivery Systems, Biopharmaceutics',
+      'Pharmacovigilance, Regulatory Affairs, Pharmaceutical Management',
+      'Herbal Medicine, Natural Product Research',
+    ],
+  },
+  {
+    title: '8. Biotechnology & Life Sciences',
+    items: [
+      'Molecular Biology, Genetics, Genomics, Proteomics',
+      'Microbiology, Immunology, Virology, Bacteriology',
+      'Biochemistry, Structural Biology, Cell Biology',
+      'Industrial Biotechnology, Fermentation Technology',
+      'Agricultural Biotechnology, Environmental Biotechnology',
+      'CRISPR, Gene Editing, Synthetic Biology',
+    ],
+  },
+  {
+    title: '9. Education & Pedagogy',
+    items: [
+      'Educational Technology, E-Learning, Blended Learning',
+      'Curriculum Development, Instructional Design',
+      'Higher Education Policy, Institutional Research',
+      'Special Education, Inclusive Education',
+      'Teacher Education, Professional Development',
+      'Assessment, Evaluation, and Learning Outcomes',
+      'Comparative Education, Global Education Systems',
+    ],
+  },
+  {
+    title: '10. Social Sciences',
+    items: [
+      'Sociology, Social Anthropology, Cultural Studies',
+      'Political Science, Governance, Policy Studies',
+      'International Relations, Diplomacy, Foreign Policy',
+      'Gender Studies, Women Empowerment, Feminist Theory',
+      'Development Studies, Poverty Alleviation, Social Welfare',
+      'Urban Studies, Rural Sociology, Community Development',
+    ],
+  },
+  {
+    title: '11. Commerce & Economics',
+    items: [
+      'Accounting, Auditing, Financial Reporting',
+      'Taxation, GST, Corporate Governance',
+      'Macroeconomics, Microeconomics, Econometrics',
+      'Banking, Insurance, Capital Markets',
+      'E-Commerce, Digital Economy, FinTech',
+      'Development Economics, International Trade, WTO',
+    ],
+  },
+  {
+    title: '12. Law & Legal Studies',
+    items: [
+      'Constitutional Law, Administrative Law, Judicial Review',
+      'Criminal Law, Criminology, Penology',
+      'Corporate Law, Intellectual Property Rights',
+      'International Law, Human Rights Law, Refugee Law',
+      'Environmental Law, Cyber Law, Technology Law',
+      'Family Law, Labour Law, Alternative Dispute Resolution',
+    ],
+  },
+  {
+    title: '13. Humanities & Social Sciences',
+    items: [
+      'Philosophy, Ethics, Aesthetics, Logic',
+      'History, Historiography, Archival Studies',
+      'Cultural Heritage, Heritage Management, Museum Studies',
+      'Linguistics, Applied Linguistics, Sociolinguistics',
+      'Literature (English, Regional, Comparative, World)',
+      'Translation Studies, Discourse Analysis',
+    ],
+  },
+  {
+    title: '14. Environmental Science & Sustainability',
+    items: [
+      'Environmental Management, Pollution Control',
+      'Climate Change, Global Warming, Carbon Footprint',
+      'Biodiversity Conservation, Wildlife Management',
+      'Renewable Energy, Green Technology, Clean Tech',
+      'Water Resource Management, Hydrology',
+      'Sustainable Development Goals (SDGs), ESG Research',
+    ],
+  },
+  {
+    title: '15. Mathematics & Statistics',
+    items: [
+      'Pure Mathematics: Algebra, Topology, Number Theory',
+      'Applied Mathematics: Differential Equations, Optimization',
+      'Statistics, Probability Theory, Stochastic Processes',
+      'Computational Mathematics, Numerical Analysis',
+      'Operations Research, Game Theory, Graph Theory',
+    ],
+  },
+  {
+    title: '16. Physics & Chemistry',
+    items: [
+      'Condensed Matter Physics, Quantum Mechanics, Astrophysics',
+      'Organic Chemistry, Inorganic Chemistry, Physical Chemistry',
+      'Analytical Chemistry, Green Chemistry, Polymer Chemistry',
+      'Spectroscopy, Crystallography, Thermodynamics',
+      'Materials Chemistry, Nanochemistry, Electrochemistry',
+    ],
+  },
+  {
+    title: '17. Nursing & Allied Health',
+    items: [
+      'Clinical Nursing Practice, Nursing Education, Nursing Research',
+      'Midwifery, Obstetric Nursing, Pediatric Nursing',
+      'Critical Care Nursing, Emergency Nursing',
+      'Physiotherapy, Occupational Therapy, Rehabilitation',
+      'Medical Laboratory Technology, Radiology Technology',
+    ],
+  },
+  {
+    title: '18. Public Health & Epidemiology',
+    items: [
+      'Epidemiology, Disease Surveillance, Outbreak Investigations',
+      'Health Policy, Health Systems Research, Global Health',
+      'Maternal and Child Health, Reproductive Health',
+      'Mental Health Promotion, Substance Use, Addiction',
+      'Nutrition Science, Dietetics, Nutraceuticals',
+    ],
+  },
+  {
+    title: '19. Psychology & Behavioral Sciences',
+    items: [
+      'Clinical Psychology, Counseling, Psychotherapy',
+      'Cognitive Psychology, Neuropsychology, Behavioral Neuroscience',
+      'Educational Psychology, Developmental Psychology',
+      'Organizational Psychology, Industrial Psychology',
+      'Positive Psychology, Well-being Research',
+    ],
+  },
+  {
+    title: '20. Architecture & Urban Planning',
+    items: [
+      'Architectural Design, Urban Design, Landscape Architecture',
+      'Sustainable Architecture, Green Building, LEED',
+      'Urban Planning, Regional Planning, Smart Cities',
+      'Heritage Conservation, Adaptive Reuse',
+      'Infrastructure Planning, Transportation Planning',
+    ],
+  },
+  {
+    title: '21. Journalism & Media Studies',
+    items: [
+      'Print, Broadcast, and Digital Journalism',
+      'Media Ethics, Press Freedom, Investigative Journalism',
+      'Mass Communication, Advertising, Public Relations',
+      'Social Media Studies, Digital Media, Online Journalism',
+      'Film Studies, Photography, Visual Communication',
+    ],
+  },
+  {
+    title: '22. Innovation, Entrepreneurship & Technology Management',
+    items: [
+      'Technology Transfer, Commercialization, Start-up Ecosystems',
+      'Design Thinking, Frugal Innovation, Reverse Innovation',
+      'Patent Studies, Intellectual Property Strategy',
+      'Industry 4.0, Digital Transformation, Smart Manufacturing',
+      'Knowledge Management, Organizational Learning',
+    ],
+  },
+  {
+    title: '23. Other Interdisciplinary & Emerging Domains',
+    items: [
+      'Disaster Management, Risk Assessment, Emergency Planning',
+      'Sports Science, Exercise Physiology, Sports Management',
+      'Library & Information Science, Bibliometrics, Scientometrics',
+      'Fashion Design, Textile Technology, Apparel Management',
+      'Tourism, Hospitality Management, Event Management',
+      'Defense Studies, Strategic Studies, Security Studies',
+      'Space Science, Astrobiology, Remote Sensing',
+    ],
+  },
+];
+
+const articleTypes = [
+  'Original Research Articles',
+  'Review Papers',
+  'Short Communications',
+  'Case Studies',
+  'Book Reviews',
+  'Scholarly Articles',
+];
 
 export default function ScopePage() {
-  const researchAreas = [
-    {
-      category: '',
-      topics: [
-        // Engineering Fields
-        'All Engineering Fields',
-        'Civil Engineering',
-        'Mechanical Engineering',
-        'Electrical Engineering',
-        'Electronics Engineering',
-        'Computer Engineering',
-        'Chemical Engineering',
-        'Biomedical Engineering',
-        'Aerospace Engineering',
-        'Environmental Engineering',
-        'Industrial Engineering',
-        'Materials Engineering',
-        'Mining Engineering',
-        'Agricultural Engineering',
-        'Structural Engineering',
-        'Transportation Engineering',
-        'Manufacturing Engineering',
-        'Petroleum Engineering',
-        'Nuclear Engineering',
-        'Systems Engineering',
-        'Mechatronics Engineering',
-        'Robotics Engineering',
-
-        // Computer Science & IT
-        'Computer Science',
-        'Information Technology',
-        'Software Engineering',
-        'Data Structures and Algorithms',
-        'Computer Networks',
-        'Cybersecurity',
-        'Human-Computer Interaction',
-
-        // AI, Data Science & Emerging Tech
-        'Artificial Intelligence',
-        'Machine Learning',
-        'Deep Learning',
-        'Data Science',
-        'Big Data Analytics',
-        'Natural Language Processing',
-        'Computer Vision',
-        'Emerging Technologies',
-        'Internet of Things (IoT)',
-        'Blockchain',
-        'Quantum Computing',
-
-        // Mathematics & Applied Sciences
-        'Mathematics',
-        'Applied Mathematics',
-        'Statistics',
-        'Operations Research',
-        'Computational Mathematics',
-        'Numerical Analysis',
-
-        // Physical Sciences
-        'Physics',
-        'Applied Physics',
-        'Chemistry',
-        'Physical Chemistry',
-        'Materials Science',
-
-        // Biological & Life Sciences
-        'Biology',
-        'Biological Sciences',
-        'Biotechnology',
-        'Bioinformatics',
-        'Life Sciences',
-
-        // Educational & Learning Sciences
-        'Educational Sciences',
-        'Learning Sciences',
-        'Engineering Education',
-        'STEM Education',
-        'Science Education',
-        'Technology Education',
-        'Engineering Epistemologies',
-        'Learning Mechanisms',
-        'Assessment in Engineering',
-        'Curriculum Development in Engineering',
-
-        // Management & Organizational Aspects
-        'Engineering Management',
-        'Project Management',
-        'Organizational Studies in Engineering',
-        'Innovation Management',
-        'Engineering Leadership',
-
-        // Social Sciences, Policy & Ethics
-        'Social Sciences in Engineering',
-        'Engineering Policy',
-        'Science and Technology Studies',
-    
-
-        // Psychology & Cognitive Sciences
-        'Psychology',
-        'Cognitive Sciences',
-        'Educational Psychology',
-        'Cognitive Processes in Learning Engineering',
-
-        // Sustainability, Ethics & Professional Development
-        'Sustainability',
-        'Sustainable Engineering',
-        'Environmental Ethics',
-        'Engineering Ethics',
-        'Professional Responsibility',
-        'Diversity, Equity, and Inclusion in Engineering',
-        'Professional Formation of Engineers',
-      ]
-    },
-  ];
-
-  const approaches = [
-    {
-      icon: BookOpen,
-      title: 'Theoretical',
-      description: 'Developing new theories and frameworks for understanding organizations',
-    },
-    {
-      icon: Lightbulb,
-      title: 'Empirical',
-      description: 'Evidence-based research using quantitative and qualitative methods',
-    },
-    {
-      icon: Users,
-      title: 'Applied',
-      description: 'Practical solutions to real-world organizational challenges',
-    },
-    {
-      icon: Globe,
-      title: 'Interdisciplinary',
-      description: 'Integrating perspectives from multiple disciplines',
-    },
-  ];
-
-  const articleTypes = [
-    'Original Research Articles',
-    'Review Articles',
-    'Theoretical Papers',
-    'Case Studies',
-    'Methodological Papers',
-    'Research Notes',
-    'Book Reviews',
-  ];
-
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-slate-100">
       <Header />
 
       <main className="container mx-auto px-4 py-12">
-        {/* Page Header */}
-        <div className="bg-white rounded-2xl shadow-lg p-8 md:p-12 mb-8">
-          <div className="flex items-center mb-6">
-            <Target className="w-12 h-12 text-blue-600 mr-4" />
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-900">Focus & Scope</h1>
+        <div className="mb-8 bg-white p-8 shadow-lg md:p-12">
+          <div className="mb-6 flex items-center">
+            <Target className="mr-4 h-12 w-12 text-blue-600" />
+            <h1 className="text-4xl font-bold text-gray-900 md:text-5xl">Aims and Scope</h1>
           </div>
-          <p className="text-xl text-gray-600 leading-relaxed">
-            Our journal covers interdisciplinary research in Engineering, exploring the social dynamics
-            of public, community, and privately owned organizations.
+          <p className="text-xl leading-relaxed text-gray-600">
+            The International Journal of Multidisciplinary Academic Review (IJMAR) publishes
+            high-quality, peer-reviewed scholarly work across a wide range of academic
+            disciplines. The journal actively encourages submissions that are interdisciplinary,
+            innovative, and of relevance to the global academic and professional community.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          <div className="lg:col-span-2 space-y-8">
-            {/* Main Focus */}
-            <section className="bg-white rounded-2xl shadow-lg p-8 md:p-12">
-              <h2 className="text-3xl font-bold text-gray-900 mb-6 border-b-4 border-blue-600 pb-3 inline-block">
-                Journal Focus
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
+          <div className="space-y-8 lg:col-span-2">
+            <section className="bg-white p-8 shadow-lg md:p-12">
+              <h2 className="mb-6 inline-block border-b-4 border-blue-600 pb-3 text-3xl font-bold text-gray-900">
+                Primary Scope
               </h2>
-              <div className="prose prose-lg max-w-none text-gray-700 space-y-6 text-justify">
-                <p>
-                  The <strong>Journal of Engineering Education</strong> provides a forum for scholarly research that advances engineering education theory, practice, and policy across diverse educational levels—from pre-college through post-graduate and professional development. We cultivate, disseminate, and archive rigorous, evidence-based investigations that contribute to a coherent and cumulative body of knowledge, ultimately driving meaningful improvements in how engineering is taught, learned, assessed, and experienced worldwide.
-                </p>
-
-                <p>
-                  We seek to build a global epistemic community that bridges disciplinary, institutional, geographic, and cultural boundaries. The journal is defined by our commitment to methodological rigor, intellectual integrity, and high-impact scholarship, and is motivated to foster interdisciplinary dialogue and strategies for action framed by shared themes and tensions in engineering education research.
-                </p>
-
-                <p>
-                  Our scope encompasses theoretical, empirical, and applied research that contributes to understanding engineering education from multiple perspectives. We welcome qualitative, quantitative, and mixed-methods approaches, as well as replication studies, meta-analyses, and critical reviews that synthesize prior work to offer new conceptual frameworks, empirical insights, or directions for future inquiry.
-                </p>
-              </div>
-            </section>
-
-            {/* Research Approaches */}
-            <section className="bg-white rounded-2xl shadow-lg p-8 md:p-12">
-              <h2 className="text-3xl font-bold text-gray-900 mb-6 border-b-4 border-blue-600 pb-3 inline-block">
-                Research Approaches
-              </h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {approaches.map((approach) => (
-                  <div
-                    key={approach.title}
-                    className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-6 hover:shadow-md transition-shadow duration-300"
-                  >
-                    <approach.icon className="w-10 h-10 text-blue-600 mb-4" />
-                    <h3 className="text-xl font-bold text-gray-900 mb-3">{approach.title}</h3>
-                    <p className="text-gray-700">{approach.description}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            {/* Research Areas */}
-            <section className="bg-white rounded-2xl shadow-lg p-8 md:p-12">
-              <h2 className="text-3xl font-bold text-gray-900 mb-6 border-b-4 border-blue-600 pb-3 inline-block">
-                Scope
-              </h2>
+              <p className="mb-8 text-lg leading-8 text-gray-700">
+                The following domains represent the primary, though not exhaustive, scope of the
+                journal:
+              </p>
               <div className="space-y-6">
-                {researchAreas.map((area) => (
-                  <div key={area.category} className="border-l-4 border-blue-600 pl-6">
-                    <h3 className="text-xl font-bold text-gray-900 mb-3">{area.category}</h3>
+                {scopeDomains.map((domain) => (
+                  <article key={domain.title} className="border-l-4 border-blue-600 bg-gray-50 p-6">
+                    <h3 className="mb-4 text-xl font-bold text-gray-900">{domain.title}</h3>
                     <ul className="space-y-2">
-                      {area.topics.map((topic) => (
-                        <li key={topic} className="flex items-start">
-                          <span className="text-blue-600 mr-2">•</span>
-                          <span className="text-gray-700">{topic}</span>
+                      {domain.items.map((item) => (
+                        <li key={item} className="flex items-start gap-3 text-gray-700">
+                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600" />
+                          <span>{item}</span>
                         </li>
                       ))}
                     </ul>
-                  </div>
+                  </article>
                 ))}
               </div>
+              <p className="mt-8 rounded-xl bg-blue-50 p-5 leading-8 text-blue-950">
+                <strong>Note:</strong> The above list is indicative and not exhaustive. IJMAR
+                welcomes manuscripts from any academic discipline that contributes to the
+                advancement of knowledge and meets the quality standards of the journal.
+              </p>
             </section>
 
-            {/* Article Types */}
-            <section className="bg-white rounded-2xl shadow-lg p-8 md:p-12">
-              <h2 className="text-3xl font-bold text-gray-900 mb-6 border-b-4 border-blue-600 pb-3 inline-block">
-                Types of Articles
+            <section className="bg-white p-8 shadow-lg md:p-12">
+              <h2 className="mb-6 inline-block border-b-4 border-blue-600 pb-3 text-3xl font-bold text-gray-900">
+                Article Types
               </h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 {articleTypes.map((type) => (
-                  <div
-                    key={type}
-                    className="flex items-center space-x-3 bg-gray-50 rounded-xl p-4 hover:bg-blue-50 transition-colors"
-                  >
-                    <TrendingUp className="w-6 h-6 text-blue-600 flex-shrink-0" />
-                    <span className="text-gray-900 font-medium">{type}</span>
+                  <div key={type} className="flex items-center gap-3 bg-gray-50 p-4">
+                    <TrendingUp className="h-6 w-6 shrink-0 text-blue-600" />
+                    <span className="font-medium text-gray-900">{type}</span>
                   </div>
                 ))}
               </div>
             </section>
           </div>
 
-          {/* Sidebar */}
-          <div className="lg:col-span-1 space-y-6">
-
-            {/* Submission Info */}
-            <div className="bg-white rounded-2xl shadow-lg p-6">
-              <h3 className="text-xl font-bold text-gray-900 mb-4">For Authors</h3>
-              <p className="text-gray-700 text-sm mb-4">
-                Interested in submitting to our journal?
+          <aside className="space-y-6">
+            <div className="bg-white p-6 shadow-lg">
+              <h3 className="mb-4 text-xl font-bold text-gray-900">For Authors</h3>
+              <p className="mb-4 text-sm text-gray-700">
+                Interested in submitting multidisciplinary research to IJMAR?
               </p>
               <div className="space-y-2">
                 <a
                   href="/journal/the-national-medical-journal-of-india/pages/Submit"
-                  className="block bg-blue-600 text-white text-center px-4 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors"
+                  className="block bg-blue-600 px-4 py-3 text-center font-semibold text-white transition-colors hover:bg-blue-700"
                 >
                   Submit Paper
                 </a>
                 <a
                   href="/journal/the-national-medical-journal-of-india/pages/Scope/author-guidelines"
-                  className="block bg-gray-200 text-gray-700 text-center px-4 py-3 rounded-lg font-semibold hover:bg-gray-300 transition-colors"
+                  className="block bg-gray-200 px-4 py-3 text-center font-semibold text-gray-700 transition-colors hover:bg-gray-300"
                 >
                   Author Guidelines
                 </a>
               </div>
             </div>
 
-            {/* Publication Info */}
-            <div className="bg-white rounded-2xl shadow-lg p-6">
-              <h3 className="text-xl font-bold text-gray-900 mb-4">Publication Details</h3>
+            <div className="bg-white p-6 shadow-lg">
+              <h3 className="mb-4 text-xl font-bold text-gray-900">Publication Details</h3>
               <div className="space-y-3 text-sm">
                 <div className="border-l-4 border-blue-600 pl-4">
                   <p className="text-gray-500">Frequency</p>
-                  <p className="font-semibold text-gray-900">Monthly</p>
+                  <p className="font-semibold text-gray-900">Quarterly</p>
                 </div>
                 <div className="border-l-4 border-blue-600 pl-4">
                   <p className="text-gray-500">Review Process</p>
-                  <p className="font-semibold text-gray-900">Peer-Reviewed</p>
+                  <p className="font-semibold text-gray-900">Double-Blind Peer Review</p>
                 </div>
                 <div className="border-l-4 border-blue-600 pl-4">
                   <p className="text-gray-500">Access</p>
                   <p className="font-semibold text-gray-900">Open Access</p>
                 </div>
                 <div className="border-l-4 border-blue-600 pl-4">
-                  <p className="text-gray-500">Languages</p>
-                  <p className="font-semibold text-gray-900">Multiple (English primary)</p>
+                  <p className="text-gray-500">Language</p>
+                  <p className="font-semibold text-gray-900">English</p>
                 </div>
               </div>
             </div>
-
-            {/* Related Pages */}
-            <div className="bg-white rounded-2xl shadow-lg p-6">
-              <h3 className="text-xl font-bold text-gray-900 mb-4">Related Pages</h3>
-              <div className="space-y-2">
-                <a href="/pages/About" className="block text-blue-600 hover:text-blue-800 hover:bg-blue-50 px-3 py-2 rounded-lg transition-colors">
-                  → About JEE
-                </a>
-                <a href="/pages/Editorial" className="block text-blue-600 hover:text-blue-800 hover:bg-blue-50 px-3 py-2 rounded-lg transition-colors">
-                  → Editorial Policies
-                </a>
-                <a href="/pages/Editorial" className="block text-blue-600 hover:text-blue-800 hover:bg-blue-50 px-3 py-2 rounded-lg transition-colors">
-                  → Publication Ethics
-                </a>
-              </div>
-            </div>
-          </div>
+          </aside>
         </div>
       </main>
 

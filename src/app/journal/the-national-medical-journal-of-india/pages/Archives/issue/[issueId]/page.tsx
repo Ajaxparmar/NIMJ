@@ -4,6 +4,9 @@ import Footer from '@/components/JournalFooter';
 import { BookOpen, Calendar, User } from 'lucide-react';
 import ArticleCard from '@/components/ArticleActions'; // ← new client component
 import Sidebar from '@/components/Sidebar';
+import { prisma } from '@/lib/prisma';
+
+export const dynamic = 'force-dynamic';
 
 interface Author {
   id: string;
@@ -38,26 +41,54 @@ interface Paper {
 
 async function getPapersByIssueId(issueId: string): Promise<Paper[]> {
   try {
-    const url = `http://localhost:3002/api/papers?issueId=${encodeURIComponent(issueId)}`;
-    console.log(`→ Fetching papers from: ${url}`);
+    const papers = await prisma.paper.findMany({
+      where: {
+        issueId,
+        isVisible: true,
+        status: { not: 'REJECTED' },
+      },
+      include: {
+        authors: {
+          select: {
+            id: true,
+            fullName: true,
+            organization: true,
+            country: true,
+            email: true,
+          },
+          orderBy: { createdAt: 'asc' },
+        },
+        volume: {
+          select: {
+            name: true,
+            showDownloadLink: true,
+          },
+        },
+        issue: {
+          select: {
+            issueNumber: true,
+            imageUrl: true,
+            period: true,
+          },
+        },
+      },
+      orderBy: [{ createdAt: 'desc' }],
+    });
 
-    const res = await fetch(url, { cache: 'no-store' });
-    
-    if (!res.ok) {
-      console.error(`Papers fetch failed: ${res.status} ${res.statusText}`);
-      return [];
-    }
-
-    const json = await res.json();
-
-    console.log('API response for papers:', json);
-
-    if (json.success && Array.isArray(json.data)) {
-      return json.data as Paper[];
-    }
-
-    console.warn('API response was not successful or data is not array:', json);
-    return [];
+    return papers.map((paper) => ({
+      ...paper,
+      Abstract: paper.Abstract ?? undefined,
+      imageUrl: paper.imageUrl ?? undefined,
+      createdAt: paper.createdAt.toISOString(),
+      issueId: paper.issueId ?? '',
+      issue: paper.issue
+        ? {
+            ...paper.issue,
+            imageUrl: paper.issue.imageUrl ?? undefined,
+            period: paper.issue.period ?? undefined,
+          }
+        : undefined,
+    }));
   } catch (err) {
     console.error('Exception while fetching papers:', err);
     return [];

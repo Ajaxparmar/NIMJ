@@ -3,15 +3,15 @@ import Link from 'next/link';
 const columns = [
   {
     title: 'For authors',
-    links: ['Resources for authors', 'Track your accepted paper', 'Journal Finder', 'Researcher Academy', 'Rights and permissions'],
+    links: ['Author guidelines', 'Submit manuscript', 'Publication ethics', 'Open access policy'],
   },
   {
     title: 'For editors',
-    links: ['Resources for editors', 'Publishing Ethics Resource Kit', 'Guest editors'],
+    links: ['Editorial board', 'Peer review policy', 'COPE compliance'],
   },
   {
     title: 'For reviewers',
-    links: ['Resources for reviewers', 'Reviewer recognition'],
+    links: ['Reviewer guidelines', 'Reviewer recognition'],
   },
 ];
 
@@ -22,8 +22,14 @@ export default function JournalFooter() {
         <div className="grid gap-10 border-b border-white/20 pb-10 md:grid-cols-[1.1fr_2fr]">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-white/55">Journal information</p>
-            <h2 className="journal-serif mt-3 text-2xl font-bold">The National Medical Journal of India</h2>
-            <p className="mt-4 text-sm text-white/70"><strong className="text-white">ISSN:</strong> 0268-4012</p>
+            <h2 className="journal-serif mt-3 text-2xl font-bold">International Journal of Multidisciplinary Academic Review (IJMAR)</h2>
+            <div className="mt-4 space-y-2 text-sm text-white/70">
+              <p><strong className="text-white">ISSN (Online):</strong> XXXX-XXXX</p>
+              <p><strong className="text-white">ISSN (Print):</strong> XXXX-XXXX</p>
+              <p><strong className="text-white">Email:</strong> editor@ijmar.org | submissions@ijmar.org</p>
+              <p><strong className="text-white">Website:</strong> www.ijmar.org</p>
+              <p><strong className="text-white">Published Quarterly:</strong> January | April | July | October</p>
+            </div>
           </div>
           <div className="grid gap-8 sm:grid-cols-3">
             {columns.map((column) => (
@@ -39,7 +45,8 @@ export default function JournalFooter() {
           </div>
         </div>
         <p className="pt-7 text-xs leading-6 text-white/55">
-          Copyright © 2026 Elsevier Ltd. All rights reserved, including those for text and data mining, AI training, and similar technologies.
+          © 2025 IJMAR. All Rights Reserved. Creative Commons CC BY 4.0 License.
+          Designed &amp; Maintained by IJMAR Editorial Office, India.
         </p>
       </div>
     </footer>

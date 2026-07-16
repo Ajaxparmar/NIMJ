@@ -1,136 +1,56 @@
 import { Megaphone, CheckCircle, DollarSign, FileText, Users } from 'lucide-react';
-import Link from 'next/link';
 
 export default function AnnouncementsSection() {
   const scopes = [
-    // All Engineering Fields (core and specialized branches)
-  'All Engineering Fields',
-  'Civil Engineering',
-  'Mechanical Engineering',
-  'Electrical Engineering',
-  'Electronics Engineering',
-  'Computer Engineering',
-  'Chemical Engineering',
-  'Biomedical Engineering',
-  'Aerospace Engineering',
-  'Environmental Engineering',
-  'Industrial Engineering',
-  'Materials Engineering',
-  'Mining Engineering',
-  'Agricultural Engineering',
-  'Structural Engineering',
-  'Transportation Engineering',
-  'Manufacturing Engineering',
-  'Petroleum Engineering',
-  'Nuclear Engineering',
-  'Systems Engineering',
-  'Mechatronics Engineering',
-  'Robotics Engineering',
-
-  // Computer Science and Information Technology
-  'Computer Science',
-  'Information Technology',
-  'Software Engineering',
-  'Data Structures and Algorithms',
-  'Computer Networks',
-  'Cybersecurity',
-  'Human-Computer Interaction',
-
-  // Artificial Intelligence, Data Science, and Emerging Technologies
-  'Artificial Intelligence',
-  'Machine Learning',
-  'Deep Learning',
-  'Data Science',
-  'Big Data Analytics',
-  'Natural Language Processing',
-  'Computer Vision',
-  'Emerging Technologies',
-  'Internet of Things (IoT)',
-  'Blockchain',
-  'Quantum Computing',
-
-  // Mathematics and Applied Sciences
-  'Mathematics',
-  'Applied Mathematics',
-  'Statistics',
-  'Operations Research',
-  'Computational Mathematics',
-  'Numerical Analysis',
-
-  // Physical Sciences
-  'Physics',
-  'Applied Physics',
-  'Chemistry',
-  'Physical Chemistry',
-  'Materials Science',
-
-  // Biological and Life Sciences
-  'Biology',
-  'Biological Sciences',
-  'Biotechnology',
-  'Bioinformatics',
-  'Life Sciences',
-
-  // Educational Sciences and Learning Sciences (core to engineering education)
-  'Educational Sciences',
-  'Learning Sciences',
-  'Engineering Education',
-  'STEM Education',
-  'Science Education',
-  'Technology Education',
-  'Engineering Epistemologies',
-  'Learning Mechanisms',
-  'Assessment in Engineering',
-  'Curriculum Development in Engineering',
-
-  // Management, Business Studies, and Organizational Studies (in engineering contexts)
-  'Engineering Management',
-  'Project Management',
-  'Organizational Studies in Engineering',
-  'Innovation Management',
-  'Engineering Leadership',
-
-  // Humanities, Social Sciences, and Policy Studies (applied to engineering contexts)
-  'Social Sciences in Engineering',
-  'Engineering Policy',
-  'Science and Technology Studies',
-  'Engineering Ethics',
-
-  // Psychology and Cognitive Sciences
-  'Psychology',
-  'Cognitive Sciences',
-  'Educational Psychology',
-  'Cognitive Processes in Learning Engineering',
-
-  // Sustainability, Ethics, and Professional Responsibility
-  'Sustainability',
-  'Sustainable Engineering',
-  'Environmental Ethics',
-  'Professional Responsibility',
-  'Diversity, Equity, and Inclusion in Engineering',
-  'Professional Formation of Engineers',
+    'Engineering',
+    'Computer Science',
+    'Artificial Intelligence',
+    'Data Science',
+    'Management',
+    'Agriculture',
+    'Medical Science',
+    'Pharmacy',
+    'Biotechnology',
+    'Education',
+    'Social Sciences',
+    'Commerce',
+    'Economics',
+    'Law',
+    'Humanities',
+    'Environmental Science',
+    'Mathematics',
+    'Physics',
+    'Chemistry',
+    'Nursing',
+    'Public Health',
+    'Psychology',
+    'Literature',
+    'Architecture',
+    'Journalism',
+    'Sustainability',
+    'Innovation & Technology',
   ];
 
   const requirements = [
     {
       icon: FileText,
-      title: 'Article Template',
-      description: 'Articles must be prepared according to the provided template',
+      title: 'Original Manuscripts',
+      description: 'Research must be unpublished and not under review elsewhere',
     },
     {
       icon: Users,
-      title: 'Maximum Authors',
-      description: 'Each article should have no more than 6 authors',
+      title: 'Global Submissions',
+      description: 'Open to researchers, scholars, students, professionals, and policymakers',
     },
     {
       icon: CheckCircle,
-      title: 'Recent References',
-      description: 'Study based on references from 1990-2025',
+      title: 'Similarity Below 15%',
+      description: 'All submissions are screened before peer review',
     },
     {
       icon: DollarSign,
-      title: 'Article Processing Charge',
-      description: 'USD $3170.00',
+      title: 'Affordable APC',
+      description: 'Waiver options are available for deserving researchers',
     },
   ];
 
@@ -146,13 +66,17 @@ export default function AnnouncementsSection() {
       {/* Main Announcement */}
       <div className="bg-gradient-to-r from-blue-600 to-blue-700 rounded-xl p-6 text-white mb-8 shadow-lg">
         <h3 className="text-2xl font-bold mb-3">
-          Submission open for Volume 115 No. 1, 2026
+          Call for Papers - Volume 1 | Issue 2 | April 2025
         </h3>
         <p className="text-blue-100 mb-4">
-          We invite you to submit your paper to our journal. Please submit your manuscript through 
-          our Online Submission System or directly to the chief editors e-mail.
+          IJMAR invites original, unpublished, high-quality research papers, review articles,
+          case studies, short communications, and scholarly articles from all academic disciplines.
         </p>
-   
+        <div className="grid gap-3 text-sm text-blue-50 sm:grid-cols-3">
+          <p><strong>Deadline:</strong> 15 March 2025</p>
+          <p><strong>Decision:</strong> Within 4-6 weeks</p>
+          <p><strong>Publication:</strong> April 2025</p>
+        </div>
       </div>
 
       {/* Requirements Grid */}
@@ -179,19 +103,19 @@ export default function AnnouncementsSection() {
         <ul className="space-y-2 text-gray-700">
           <li className="flex items-start">
             <span className="text-yellow-600 mr-2">•</span>
-            <span>The English language of the paper needs academic editing and proofreading</span>
+            <span>Manuscripts must be written in English and follow IJMAR Author Guidelines strictly</span>
           </li>
           <li className="flex items-start">
             <span className="text-yellow-600 mr-2">•</span>
-            <span>Articles that are not edited by native English speakers are not allowed for publication</span>
+            <span>Include a cover letter, title page, and blinded manuscript file</span>
           </li>
           <li className="flex items-start">
             <span className="text-yellow-600 mr-2">•</span>
-            <span>The editorial team provides academic proofreading services at additional cost</span>
+            <span>Submit via email to submissions@ijmar.org or through www.ijmar.org/submit</span>
           </li>
           <li className="flex items-start">
             <span className="text-yellow-600 mr-2">•</span>
-            <span>All articles published are open access and freely available online</span>
+            <span>All published articles are open access, assigned DOI, and freely available online</span>
           </li>
         </ul>
       </div>
@@ -199,7 +123,7 @@ export default function AnnouncementsSection() {
       {/* Accepted Scopes */}
       <div>
         <h3 className="text-xl font-bold text-gray-900 mb-4">
-          The scopes of accepted papers include:
+          Disciplines Invited
         </h3>
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
           {scopes.map((scope) => (
@@ -215,17 +139,17 @@ export default function AnnouncementsSection() {
 
       {/* Template Download */}
       <div className="mt-8 bg-gray-50 rounded-xl p-6">
-        <h4 className="font-bold text-gray-900 mb-3">Download Article Template:</h4>
+        <h4 className="font-bold text-gray-900 mb-3">Submit Manuscript:</h4>
         <div className="flex flex-wrap gap-4">
           <a 
-            href="jee.pdf" target='_blank'
+            href="/journal/the-national-medical-journal-of-india/pages/Scope/author-guidelines"
             className="inline-flex items-center bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors duration-200"
           >
             <FileText className="w-5 h-5 mr-2" />
-            Download Template (.doc)
+            Author Guidelines
           </a>
           <a 
-            href="mailto:office@cg-scholar-organizationalstudies.org"
+            href="mailto:submissions@ijmar.org"
             className="inline-flex items-center bg-gray-700 text-white px-6 py-3 rounded-lg font-semibold hover:bg-gray-800 transition-colors duration-200"
           >
             Submit via Email

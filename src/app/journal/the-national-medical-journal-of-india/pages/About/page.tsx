@@ -1,152 +1,157 @@
-// pages/about.tsx  or  app/about/page.tsx
 import Header from '@/components/journal/Header';
 import Footer from '@/components/JournalFooter';
+
+const missionItems = [
+  'To publish peer-reviewed, original, and impactful research across multiple academic disciplines.',
+  'To provide a fair, transparent, rigorous, and ethical peer-review process to all submitted manuscripts.',
+  'To ensure open and unrestricted access to published research for the global academic community.',
+  'To uphold the highest standards of publication ethics in accordance with COPE guidelines.',
+  'To support emerging and established researchers in disseminating their scholarly contributions.',
+  'To build an international network of expert reviewers, editorial board members, and research contributors.',
+  'To achieve recognition in leading indexing databases including Scopus, Web of Science, and UGC CARE.',
+];
+
+const objectiveItems = [
+  'To provide a credible, peer-reviewed publishing venue for multidisciplinary academic research.',
+  'To promote interdisciplinary research that addresses real-world academic, scientific, and social challenges.',
+  'To maintain COPE-compliant ethical standards in all editorial and publication activities.',
+  'To ensure zero-plagiarism publishing through mandatory similarity index screening.',
+  'To achieve broad international readership through open access publishing model.',
+  'To foster academic excellence by providing constructive peer review feedback.',
+  'To support researchers in developing nations by offering fee waiver programs.',
+  'To contribute to the advancement of global knowledge in all academic disciplines.',
+];
+
+const philosophyItems = [
+  'Academic excellence and originality as the primary acceptance criteria',
+  'Strict confidentiality of reviewer and author identities during peer review',
+  'Constructive and actionable feedback to authors from reviewers',
+  'Zero tolerance for plagiarism, data manipulation, and unethical authorship practices',
+  'Timely communication and transparency at every stage of the editorial process',
+  'Commitment to continuous improvement of journal quality and scope',
+];
 
 export default function AboutPage() {
   return (
     <div className="min-h-screen bg-white">
       <Header />
 
-      <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 max-w-5xl">
-        {/* Page Title */}
-        <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-2">
-          About the Journal
+      <main className="container mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
+        <h1 className="text-4xl font-bold text-gray-900 md:text-5xl">
+          About IJMAR
         </h1>
-        <p className="text-xl text-gray-600 mb-12">
-          The National Medical Journal of India (NMJI)
+        <p className="mt-3 text-xl text-gray-600">
+          International Journal of Multidisciplinary Academic Review
         </p>
 
-        {/* Aims and Scope */}
-        <section className="mb-16">
-          <h2 className="text-3xl font-bold text-gray-900 mb-6">
-            Aims and Scope
-          </h2>
-          <div className="text-gray-700 leading-relaxed space-y-6 text-lg">
-            <p>
-              <strong>The National Medical Journal of India (NMJI)</strong> is a peer-reviewed medical journal committed to publishing high-quality articles in health and general medicine.
-            </p>
-
-            <p>The journal focuses on:</p>
-            <ul className="list-disc pl-6 space-y-3">
-              <li>
-                Design, development, implementation, and management of information technologies and systems in organizational and societal contexts;
-              </li>
-              <li>
-                Strategic integration of IT in business, including IT strategy, governance, and organizational change management;
-              </li>
-              <li>
-                Digital innovation and emerging technologies—for example, research on social media, mobile and cloud computing, digital platforms and ecosystems, big data analytics, artificial intelligence, the Internet of Things, blockchains, and other cutting-edge technologies and their convergence;
-              </li>
-              <li>
-                Organizational initiatives that enhance decision-making and business intelligence;
-              </li>
-              <li>
-                Use, impact, and value of information systems on individuals, organizations, and society, including studies of how IS influences organizational performance and processes, user behavior and experience, economics of IT, and public or institutional policy;
-              </li>
-              <li>
-                Organizationally contextualized ethical, social, and policy issues that are arising in the digital era (for instance, research on data privacy, security and resilience of IT infrastructures, sustainability, digital inclusion, and the societal implications of information technology).
-              </li>
-            </ul>
-
-            <p>
-              By covering this broad spectrum of topics, NMJI provides a comprehensive forum for theoretical advances and practical insights in health and general medicine.
-            </p>
-          </div>
+        <section className="mt-12 space-y-6 text-lg leading-8 text-gray-700">
+          <h2 className="text-3xl font-bold text-gray-900">Detailed Journal Overview</h2>
+          <p>
+            The International Journal of Multidisciplinary Academic Review (IJMAR) is a
+            distinguished, double-blind peer-reviewed, open-access scholarly journal published
+            quarterly from India. Established with the noble objective of bridging academic
+            disciplines and fostering interdisciplinary dialogue, IJMAR serves as a globally
+            accessible platform for researchers, scientists, academicians, industry professionals,
+            and postgraduate scholars across the world.
+          </p>
+          <p>
+            IJMAR welcomes original research papers, comprehensive review articles, systematic
+            literature reviews, case studies, short communications, book reviews, and
+            methodological papers from a wide spectrum of academic and professional disciplines.
+            By maintaining rigorous editorial standards and adhering to internationally recognized
+            publication ethics, IJMAR aspires to become a globally recognized journal indexed in
+            prominent databases such as Scopus and Web of Science.
+          </p>
         </section>
 
-        {/* Theoretical and Methodological Rigor */}
-        <section className="mb-16">
-          <h2 className="text-3xl font-bold text-gray-900 mb-6">
-            Theoretical and Methodological Rigor
-          </h2>
-          <div className="text-gray-700 leading-relaxed space-y-6 text-lg">
-            <p>
-              NMJI is committed to the highest standards of academic rigor and scholarly contribution, publishing only work that is innovative, insightful, and rigorously developed. Specifically:
-            </p>
-
-            <ul className="list-disc pl-6 space-y-4">
-              <li>
-                We seek papers that make strong academic contributions, whether by building new theory or significantly extending existing frameworks. The journal values research that develops a scholarly understanding based on empirical evidence while also offering novel theoretical insights. Papers that do not advance theory or design in a significant way will be desk rejected.
-              </li>
-              <li>
-                Each paper is expected to have a clear theoretical or design science grounding and to articulate its contribution to the broader IS literature, whether it be by challenging existing assumptions, integrating streams of research, unveiling new relationships and constructs, or designing new artifacts.
-              </li>
-              <li>
-                We welcome diverse research methodologies and encourage authors to employ the approach best suited to their research question. Submissions may be quantitative (e.g. large-scale surveys, experiments, analytics), qualitative (e.g. case studies, ethnographies, interviews), design science (artifacts and solutions demonstrating IT innovation), or analytical/modeling studies.
-              </li>
-              <li>
-                While we welcome research that draws on perspectives from computer science, management, economics, psychology, sociology, organization science, and other related disciplines, our focus is on information systems and information management. Any papers narrowly focused (e.g., marketing or agriculture) will be desk rejected.
-              </li>
-              <li>
-                Novel combinations of theories or methods that address complex IS phenomena are welcomed. Regardless of approach, all submissions must demonstrate methodological rigor, sound analysis, and validity of results. The journal ensures a rich methodological plurality that advances the IS field’s knowledge base.
-              </li>
-            </ul>
-          </div>
+        <section className="mt-12 rounded-xl border-l-4 border-blue-700 bg-blue-50 p-6">
+          <h2 className="text-3xl font-bold text-gray-900">Vision</h2>
+          <p className="mt-4 text-lg leading-8 text-gray-700">
+            To be a globally recognized, internationally trusted, and academically influential
+            multidisciplinary journal that advances the frontiers of knowledge through
+            high-quality peer-reviewed research, fosters cross-disciplinary collaboration, and
+            contributes meaningfully to the academic, scientific, and socio-economic development
+            of society.
+          </p>
         </section>
 
-        {/* Article Types */}
-        <section className="mb-16">
-          <h2 className="text-3xl font-bold text-gray-900 mb-6">
-            Article Types
-          </h2>
-          <div className="text-gray-700 leading-relaxed space-y-8 text-lg">
-            <div>
-              <h3 className="text-2xl font-semibold mb-3">Research Articles</h3>
-              <p>
-                Full-length, theoretically grounded manuscripts that advance knowledge in information and management through rigorous conceptual development and empirical validation. Submissions should clearly align with the journal’s scope and mission.
-              </p>
-            </div>
-
-            <div>
-              <h3 className="text-2xl font-semibold mb-3">Research Methods Articles</h3>
-              <p>
-                These articles focus on advancing the practice of doing research. This includes papers that introduce or refine methodologies (quantitative, qualitative, or computational, including AI-enabled methods), discuss innovations in data collection or analysis, or reflect on research design, theory building, and scholarly inquiry.
-              </p>
-            </div>
-
-            <div>
-              <h3 className="text-2xl font-semibold mb-3">Theory and Review Articles</h3>
-              <p>
-                These submissions offer integrative reviews of existing literature and develop frameworks that organize knowledge and guide future research. Authors are encouraged to identify gaps, evaluate theoretical contributions, and propose novel directions or conceptual models that shape the evolution of the field.
-              </p>
-            </div>
-
-            <div>
-              <h3 className="text-2xl font-semibold mb-3">Research Notes</h3>
-              <p>
-                Short-form articles that provide timely and focused contributions, such as replication studies, critical re-evaluations of past findings, or exploratory research that challenges prevailing assumptions. This category welcomes contrarian perspectives and constructive critique that fosters healthy academic debate.
-              </p>
-            </div>
-
-            <p className="font-medium italic text-gray-800 mt-8">
-              A Leading Outlet for Cutting-Edge Scholarship
-            </p>
-            <p>
-              As a premier journal in health and general medicine, NMJI aspires to publish high-quality scholarship and clinically relevant research. We are dedicated to maintaining a rigorous peer-review process and upholding ethical publication standards to ensure excellence and integrity in the work we disseminate. The journal welcomes thoughtful, forward-looking studies that advance medical knowledge and improve health practice. We invite authors to submit their best work to NMJI, confident that our journal provides an authoritative platform for meaningful medical scholarship.
-            </p>
-          </div>
+        <section className="mt-12">
+          <h2 className="text-3xl font-bold text-gray-900">Mission</h2>
+          <ul className="mt-5 list-disc space-y-3 pl-6 text-lg leading-8 text-gray-700">
+            {missionItems.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
         </section>
 
-        {/* Open Data Policy */}
-        <section className="mb-16">
-          <h2 className="text-3xl font-bold text-gray-900 mb-6">
-            Open Data Policy
-          </h2>
-          <div className="text-gray-700 leading-relaxed space-y-6 text-lg">
-            <p>
-              <strong>The National Medical Journal of India</strong> is committed to research transparency and reproducibility through its Open Data policy. Authors are required to:
-            </p>
+        <section className="mt-12">
+          <h2 className="text-3xl font-bold text-gray-900">Objectives</h2>
+          <ol className="mt-5 list-decimal space-y-3 pl-6 text-lg leading-8 text-gray-700">
+            {objectiveItems.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ol>
+        </section>
 
-            <ul className="list-disc pl-6 space-y-3">
-              <li>Deposit their research data in a relevant data repository</li>
-              <li>Include appropriate citations and links to these datasets in their article</li>
-              <li>Provide a Research Data Availability Statement</li>
-            </ul>
+        <section className="mt-12 space-y-6 text-lg leading-8 text-gray-700">
+          <h2 className="text-3xl font-bold text-gray-900">Journal History</h2>
+          <p>
+            IJMAR was established with a clear vision: to create a credible, peer-reviewed,
+            open-access academic journal that serves as a unified platform for multidisciplinary
+            research from India and the world. Recognizing the growing need for quality
+            interdisciplinary scholarly publication, the founding editorial team assembled a
+            diverse group of subject-matter experts, academics, and researchers committed to
+            upholding the highest standards of scholarly publishing.
+          </p>
+          <p>
+            Since its inception, IJMAR has grown steadily in terms of manuscript submissions,
+            international authorship, geographic coverage, and indexing recognition. The journal
+            is now published four times a year, covering more than 25 academic disciplines, and
+            receives submissions from researchers across Asia, Africa, Europe, North America, and
+            the Middle East.
+          </p>
+        </section>
 
-            <p>
-              If data sharing is not possible due to ethical, legal, or proprietary constraints, authors must include a detailed statement explaining why the research data cannot be shared.
-            </p>
-          </div>
+        <section className="mt-12">
+          <h2 className="text-3xl font-bold text-gray-900">Editorial Philosophy</h2>
+          <p className="mt-5 text-lg leading-8 text-gray-700">
+            IJMAR operates on the principle that academic publishing must be fair, transparent,
+            ethical, and accessible. The editorial team is committed to treating every submission
+            with equal rigor and respect, irrespective of the author&apos;s institution, country, or
+            career stage. Our editorial process is guided by the following core principles:
+          </p>
+          <ul className="mt-5 grid gap-3 text-lg leading-8 text-gray-700 sm:grid-cols-2">
+            {philosophyItems.map((item) => (
+              <li key={item} className="rounded-lg bg-gray-50 p-4">
+                {item}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="mt-12 space-y-6 text-lg leading-8 text-gray-700">
+          <h2 className="text-3xl font-bold text-gray-900">Publishing Model</h2>
+          <p>
+            IJMAR follows the Gold Open Access publishing model, wherein all published articles
+            are made freely available online immediately upon publication under the Creative
+            Commons Attribution 4.0 International (CC BY 4.0) license. This model ensures maximum
+            visibility, readership, and academic impact for every published article. The journal
+            is supported financially through modest Article Processing Charges (APC) collected
+            from authors upon acceptance.
+          </p>
+        </section>
+
+        <section className="mt-12 space-y-6 text-lg leading-8 text-gray-700">
+          <h2 className="text-3xl font-bold text-gray-900">Peer Review Policy Overview</h2>
+          <p>
+            All manuscripts submitted to IJMAR undergo a mandatory double-blind peer review
+            process, wherein the identities of both the author(s) and the reviewer(s) remain
+            anonymous to each other throughout the review process. This approach eliminates bias,
+            ensures objectivity, and upholds academic integrity. Manuscripts are reviewed by at
+            least two independent subject-matter expert reviewers, and editorial decisions are made
+            based solely on the academic merit, originality, and scholarly contribution of the
+            submitted work.
+          </p>
         </section>
       </main>
 

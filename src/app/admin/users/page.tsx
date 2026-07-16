@@ -315,7 +315,13 @@ export default function UsersAdminPage() {
     if (!editUser) return;
 
     try {
-      const payload: any = {
+      const payload: {
+        id: string;
+        username: string;
+        email: string;
+        role: User["role"];
+        password?: string;
+      } = {
         id: editUser.id,
         username: editForm.username,
         email: editForm.email,

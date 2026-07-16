@@ -1,90 +1,56 @@
 // components/journal/ArticlesSection.tsx
-'use client';
+import { ArrowRight, CalendarDays, FileText, Send } from 'lucide-react';
+import Link from 'next/link';
 
-import { useState } from 'react';
-import { ArrowRight, ExternalLink } from 'lucide-react';
-import { latestPublished, topCited, mostDownloaded, mostPopular } from '@/components/journal/data';
-
-const tabs = [
-  { id: 'latest', label: 'Latest published', data: latestPublished },
-  { id: 'topCited', label: 'Top cited', data: topCited },
-  { id: 'mostDownloaded', label: 'Most downloaded', data: mostDownloaded },
-  { id: 'mostPopular', label: 'Most popular', data: mostPopular },
-];
+const basePath = '/journal/the-national-medical-journal-of-india/pages';
 
 export default function ArticlesSection() {
-  const [activeTab, setActiveTab] = useState('latest');
-
-  const currentArticles = tabs.find(t => t.id === activeTab)?.data || latestPublished;
-
   return (
     <section className="journal-section bg-[#fffdf9]">
       <div className="journal-container">
-        <p className="journal-kicker">Browse research</p>
-        <h2 className="journal-heading mb-7">Articles</h2>
+        <p className="journal-kicker">Current Issue Announcement</p>
+        <h2 className="journal-heading mb-7">Volume 1 | Issue 1 | January 2025</h2>
 
-        {/* Tabs */}
-        <div className="mb-4 border-b border-[#b8ccd9]">
-          <div className="flex flex-wrap gap-x-7 gap-y-2 text-sm font-bold">
-            {tabs.map(tab => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-              className={`px-1 pb-3 transition-colors ${
-                  activeTab === tab.id
-                    ? 'border-b-2 border-[#145b8f] text-[#145b8f]'
-                    : 'text-[#706861] hover:text-[#145b8f]'
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Article List */}
-        <div>
-          {currentArticles.map((article, index) => (
-            <article
-              key={index}
-              className="grid gap-3 border-b border-[#d7e4ec] py-7 transition-colors hover:bg-[#f2f8fc] sm:grid-cols-[150px_minmax(0,1fr)] sm:px-4"
-            >
-              <div className="text-sm">
-                <span className="font-bold text-[#4c443e]">{article.type}</span>
-                {article.openAccess && (
-                  <span className="mt-2 flex w-fit items-center gap-1.5 bg-[#e7eee4] px-2.5 py-1 text-xs font-bold text-[#3e6544]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#4c7a50]" />
-                    Open access
-                  </span>
-                )}
-                {article.abstractOnly && (
-                  <span className="mt-2 block text-xs text-[#706861]">Abstract only</span>
-                )}
-              </div>
-
+        <div className="grid gap-5 lg:grid-cols-3">
+          <article className="border border-[#b8ccd9] bg-[#f5f9fc] p-7 lg:col-span-2">
+            <div className="flex items-start gap-4">
+              <span className="grid h-12 w-12 shrink-0 place-items-center bg-[#dceaf4] text-[#145b8f]">
+                <FileText className="h-6 w-6" />
+              </span>
               <div>
-                <h3 className="journal-serif text-xl font-bold leading-snug text-[#3a302a]">
-                  <a href="#" className="journal-link">{article.title}</a>
+                <h3 className="journal-serif text-2xl font-bold text-[#2f2925]">
+                  Now Available Online
                 </h3>
-                <p className="mt-2 text-[#574e48]">{article.authors}</p>
-                <div className="mt-3 flex flex-wrap items-center gap-4 text-sm text-[#706861]">
-                  <span>{article.date}</span>
-                  {article.pdfAvailable && (
-                    <a href="#" className="journal-link flex items-center gap-1 font-bold">
-                      <ExternalLink className="h-3.5 w-3.5" /> View PDF
-                    </a>
-                  )}
-                </div>
+                <p className="mt-3 leading-8 text-[#574e48]">
+                  Access full articles with DOI from IJMAR&apos;s first issue.
+                </p>
+                <Link href={`${basePath}/Current`} className="journal-link mt-5 inline-flex items-center gap-2 font-bold">
+                  View current issue <ArrowRight className="h-4 w-4" />
+                </Link>
               </div>
-            </article>
-          ))}
+            </div>
+          </article>
+
+          <article className="border border-[#b8ccd9] bg-[#fffdf9] p-7">
+            <div className="flex items-start gap-4">
+              <CalendarDays className="mt-1 h-6 w-6 shrink-0 text-[#145b8f]" />
+              <div>
+                <h3 className="font-bold text-[#2f2925]">Submissions Open</h3>
+                <p className="mt-2 leading-7 text-[#574e48]">
+                  Volume 1 | Issue 2 (April 2025)
+                </p>
+                <p className="mt-3 text-sm font-bold text-[#104f7c]">
+                  Submit before: 15 March 2025
+                </p>
+              </div>
+            </div>
+          </article>
         </div>
 
-        {/* Optional: More articles link */}
         <div className="mt-9">
-          <a href="#" className="journal-button journal-button-secondary">
-            View all articles <ArrowRight className="h-4 w-4" />
-          </a>
+          <Link href={`${basePath}/Submit`} className="journal-button journal-button-secondary">
+            Submit your manuscript <Send className="h-4 w-4" />
+          </Link>
         </div>
       </div>
     </section>

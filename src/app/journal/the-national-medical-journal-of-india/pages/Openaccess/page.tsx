@@ -1,229 +1,260 @@
-// src/app/pages/open-access/page.tsx  (or app/open-access/page.tsx)
 import Header from '@/components/journal/Header';
 import Footer from '@/components/JournalFooter';
 import Link from 'next/link';
-import { ChevronDown } from 'lucide-react';
+
+const authorRights = [
+  'Authors retain the copyright to their published work.',
+  'Authors may share, post, and distribute their published articles freely.',
+  'Authors may deposit their articles in institutional repositories, such as Shodhganga or DSpace, without embargo.',
+  'Authors may reuse their published work in theses, books, or other publications with proper attribution.',
+];
+
+const reusePermissions = [
+  'Third parties may freely reuse, reproduce, and build upon published IJMAR articles for any purpose, including commercial use, provided appropriate credit is given.',
+  'Tables, figures, and data from IJMAR articles may be reused in other publications with proper citation.',
+  'Republication of complete articles requires prior written permission from IJMAR Editorial Office.',
+];
+
+const apcRows = [
+  ['Indian Authors (Research Article)', 'INR 2,500 - 3,500 per article'],
+  ['Indian Authors (Review Article)', 'INR 3,000 - 4,500 per article'],
+  ['SAARC Country Authors', 'USD 50 - 80 per article'],
+  ['International Authors (All Other Countries)', 'USD 80 - 120 per article'],
+  ['Short Communications / Case Studies', '50% of standard APC'],
+  ['Book Reviews / Letters to Editor', 'No APC (Free of Charge)'],
+];
+
+const apcIncludes = [
+  'Double-blind peer review coordination',
+  'Professional copyediting and proofreading',
+  'XML typesetting and PDF formatting',
+  'DOI registration via Crossref',
+  'Open access online publication',
+  'Digital archiving and long-term preservation',
+  'Certificate of Publication (PDF, digitally signed)',
+  'Author offprint (published PDF copy)',
+];
+
+const paymentMethods = [
+  'Bank Transfer / NEFT / RTGS (India)',
+  'UPI Payment (India) — PhonePe, Google Pay, Paytm',
+  'International Wire Transfer',
+  'PayPal (International Authors)',
+  'Demand Draft (India)',
+];
+
+const refundEligibility = [
+  'Full refund: If IJMAR retracts an accepted article due to an editorial error before publication.',
+  'Full refund: If a technical processing error results in double payment by the author.',
+  'No refund: If an author voluntarily withdraws an accepted manuscript after APC payment.',
+  'No refund: If an article is published and subsequently retracted due to author misconduct, plagiarism, or ethical violations.',
+  'No refund: For rejected manuscripts, because APC is not charged for rejected papers.',
+];
+
+function BulletList({ items }: { items: string[] }) {
+  return (
+    <ul className="mt-4 space-y-3 text-gray-700">
+      {items.map((item) => (
+        <li key={item} className="flex gap-3">
+          <span className="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600" />
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export default function OpenAccessPage() {
   return (
     <div className="min-h-screen bg-white">
       <Header />
 
-      <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-10">
-          {/* Left Sidebar - Table of Contents (like Elsevier left pane) */}
+      <main className="container mx-auto px-4 py-10 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-4">
           <aside className="lg:col-span-1">
             <div className="sticky top-20">
-              <h2 className="text-2xl font-bold text-gray-900 mb-6">
-                Open Access
-              </h2>
-
-              <nav className="space-y-1 text-sm">
-                <div className="font-medium text-gray-800 mb-2">Introduction</div>
-                <ul className="space-y-1 pl-4">
-                  <li>
-                    <Link href="#introduction" className="text-blue-600 hover:underline block">
-                      Introduction
-                    </Link>
-                  </li>
-                </ul>
-
-                <div className="font-medium text-gray-800 mt-6 mb-2">Open Access Licences</div>
-                <ul className="space-y-1 pl-4">
-                  <li>
-                    <Link href="#user-rights" className="text-blue-600 hover:underline block">
-                      User rights
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="#cc-by" className="text-blue-600 hover:underline block">
-                      Creative Commons Attribution (CC BY)
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="#cc-by-nc" className="text-blue-600 hover:underline block">
-                      Creative Commons Attribution-NonCommercial (CC BY-NC)
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="#cc-by-nc-nd" className="text-blue-600 hover:underline block">
-                      Creative Commons Attribution-NonCommercial-NoDerivs (CC BY-NC-ND)
-                    </Link>
-                  </li>
-                </ul>
-
-                <div className="font-medium text-gray-800 mt-6 mb-2">Article Publishing Charge (APC)</div>
-                <ul className="space-y-1 pl-4">
-                  <li>
-                    <Link href="#apc" className="text-blue-600 hover:underline block">
-                      APC
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="#best-price" className="text-blue-600 hover:underline block">
-                      Best price promise
-                    </Link>
-                  </li>
-                </ul>
-
-                <div className="font-medium text-gray-800 mt-6 mb-2">Policies</div>
-                <ul className="space-y-1 pl-4">
-                  <li>
-                    <Link href="#policies" className="text-blue-600 hover:underline block">
-                      Policies
-                    </Link>
-                  </li>
-                </ul>
-
-                <div className="font-medium text-gray-800 mt-6 mb-2">Author Resources and Support</div>
-                <ul className="space-y-1 pl-4">
-                  <li>
-                    <Link href="#resources" className="text-blue-600 hover:underline block">
-                      Learn more about
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="#contact" className="text-blue-600 hover:underline block">
-                      Contact details
-                    </Link>
-                  </li>
-                </ul>
+              <h2 className="mb-6 text-2xl font-bold text-gray-900">Open Access</h2>
+              <nav className="space-y-2 text-sm">
+                <Link href="#open-access" className="block text-blue-600 hover:underline">
+                  Open Access Policy
+                </Link>
+                <Link href="#license" className="block text-blue-600 hover:underline">
+                  Creative Commons License
+                </Link>
+                <Link href="#apc" className="block text-blue-600 hover:underline">
+                  Publication Fees (APC)
+                </Link>
+                <Link href="#refund" className="block text-blue-600 hover:underline">
+                  Refund Policy
+                </Link>
+                <Link href="#author-rights" className="block text-blue-600 hover:underline">
+                  Author Rights
+                </Link>
+                <Link href="#archiving" className="block text-blue-600 hover:underline">
+                  Archiving Policy
+                </Link>
+                <Link href="#copyright" className="block text-blue-600 hover:underline">
+                  Copyright Policy
+                </Link>
+                <Link href="#reuse" className="block text-blue-600 hover:underline">
+                  Reuse Permissions
+                </Link>
               </nav>
             </div>
           </aside>
 
-          {/* Main Content */}
           <div className="lg:col-span-3">
-            <div className="space-y-12">
-              {/* Introduction */}
-              <section id="introduction">
-                <h2 className="text-3xl font-bold text-gray-900 mb-6">Introduction</h2>
-                <p className="text-gray-700 leading-relaxed">
-                  The Journal of Engineering offers authors two choices to publish their research:
-                </p>
+            <section id="open-access" className="border-b border-gray-200 pb-10">
+              <h1 className="text-4xl font-bold text-gray-900">Open Access Policy</h1>
+              <p className="mt-6 text-lg leading-8 text-gray-700">
+                IJMAR is a fully Open Access (OA) journal committed to the principles of free and
+                unrestricted access to scholarly knowledge. All articles published in IJMAR are
+                immediately and permanently available online to all readers worldwide at no cost.
+              </p>
+            </section>
 
-                <div className="mt-6 overflow-x-auto">
-                  <table className="min-w-full border border-gray-200">
-                    <thead>
-                      <tr className="bg-gray-50">
-                        <th className="px-6 py-4 text-left font-medium text-gray-900 border-b">
-                          Open access
+            <section id="license" className="border-b border-gray-200 py-10">
+              <h2 className="text-3xl font-bold text-gray-900">Creative Commons License</h2>
+              <p className="mt-5 leading-8 text-gray-700">
+                All articles published in IJMAR are licensed under the Creative Commons
+                Attribution 4.0 International License (CC BY 4.0).
+              </p>
+              <p className="mt-5 leading-8 text-gray-700">
+                This means you are free to share, copy, redistribute, remix, transform, and build
+                upon the material for any purpose, even commercially, provided appropriate credit
+                is given, a link to the license is provided, and any changes are indicated.
+              </p>
+              <p className="mt-5">
+                <Link
+                  href="https://creativecommons.org/licenses/by/4.0/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-blue-600 hover:underline"
+                >
+                  License URL: https://creativecommons.org/licenses/by/4.0/
+                </Link>
+              </p>
+            </section>
+
+            <section id="apc" className="border-b border-gray-200 py-10">
+              <h2 className="text-3xl font-bold text-gray-900">Publication Fees (APC)</h2>
+              <p className="mt-5 leading-8 text-gray-700">
+                IJMAR operates on an Open Access publishing model supported by modest Article
+                Processing Charges (APC). These charges cover the costs of peer review
+                coordination, copyediting, typesetting, DOI registration, online hosting,
+                archiving, and editorial management. APC is payable only upon acceptance of a
+                manuscript.
+              </p>
+
+              <h3 className="mt-8 text-2xl font-semibold text-gray-900">APC Structure</h3>
+              <div className="mt-4 overflow-x-auto">
+                <table className="min-w-full border border-gray-200 text-left">
+                  <tbody>
+                    {apcRows.map(([label, value]) => (
+                      <tr key={label} className="border-b border-gray-200 last:border-b-0">
+                        <th className="bg-gray-50 px-4 py-3 font-semibold text-gray-900">
+                          {label}
                         </th>
-                        <th className="px-6 py-4 text-left font-medium text-gray-900 border-b">
-                          Subscription
-                        </th>
+                        <td className="px-4 py-3 text-gray-700">{value}</td>
                       </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td className="px-6 py-4 border-b align-top">
-                          Also called gold open access. Articles are freely available to both subscribers and the wider public with permitted reuse.
-                        </td>
-                        <td className="px-6 py-4 border-b align-top">
-                          Articles are made available to subscribers as well as developing countries and patient groups through our access programs.
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
 
-                <p className="mt-4 text-gray-700">
-                  In accordance with funding body requirements, Elsevier offers alternative open access publishing options. Visit our{' '}
-                  <Link
-                    href="https://www.elsevier.com/open-access"
-                    className="text-blue-600 hover:underline"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    open access page
-                  </Link>{' '}
-                  for full information. Your publication choice will have no effect on the peer review process or acceptance of your submission.
-                </p>
-              </section>
+              <h3 className="mt-8 text-2xl font-semibold text-gray-900">What is Included in APC?</h3>
+              <BulletList items={apcIncludes} />
 
-              {/* Open Access Licences */}
-              <section id="user-rights">
-                <h2 className="text-3xl font-bold text-gray-900 mb-6">
-                  Open Access Licences
-                </h2>
+              <h3 className="mt-8 text-2xl font-semibold text-gray-900">Waiver Policy</h3>
+              <p className="mt-4 leading-8 text-gray-700">
+                IJMAR is committed to supporting researchers from low-income countries and
+                early-career researchers facing genuine financial constraints. APC waivers, full
+                or partial, are available on a case-by-case basis. Authors seeking a waiver must
+                apply by emailing waivers@ijmar.org with supporting documentation before
+                submission. Waiver decisions are made by the Editor-in-Chief and are independent
+                of the editorial review process.
+              </p>
 
-                <h3 className="text-2xl font-semibold mb-4">User rights</h3>
-                <p className="text-gray-700">
-                  All articles published open access will be immediately and permanently free for everyone to read and download. We offer authors a choice of user licenses, which define the permitted reuse of articles. We currently offer the following license(s) for this journal:
-                </p>
+              <h3 className="mt-8 text-2xl font-semibold text-gray-900">Payment Methods</h3>
+              <BulletList items={paymentMethods} />
+              <p className="mt-4 leading-8 text-gray-700">
+                Payment instructions are provided in the acceptance letter. All payments must be
+                made in the name of &apos;IJMAR Journal&apos; and a receipt will be provided.
+              </p>
 
-                <h3 id="cc-by" className="text-2xl font-semibold mt-8 mb-4">
-                  Creative Commons Attribution (CC BY)
-                </h3>
-                <p className="text-gray-700">
-                  Allows users to: distribute and copy the article; create extracts, abstracts, and other revised versions, adaptations or derivative works of or from an article (such as a translation); include in a collective work (such as an anthology); and text or data mine the article. These uses are permitted for commercial and non-commercial purposes, and provided the user gives appropriate credit to the author(s) (with a link to the formal publication through the relevant DOI); includes a link to the license; indicates if changes were made; and does not represent the author(s) as endorsing the adaptation of the article or modify the article in such a way as to damage the authors' honor or reputation.
-                </p>
+              <h3 className="mt-8 text-2xl font-semibold text-gray-900">Invoice Policy</h3>
+              <p className="mt-4 leading-8 text-gray-700">
+                An official invoice / receipt is issued to all authors upon receipt of APC
+                payment. Invoices can be used for institutional reimbursement or research grant
+                purposes.
+              </p>
+            </section>
 
-                <h3 id="cc-by-nc" className="text-2xl font-semibold mt-8 mb-4">
-                  Creative Commons Attribution-NonCommercial (CC BY-NC)
-                </h3>
-                <p className="text-gray-700">
-                  Allows users to: distribute and copy the article; create extracts, abstracts, and other revised versions, adaptations or derivative works of or from an article (such as a translation); include in a collective work (such as an anthology); and text or data mine the article. These uses are permitted only for non-commercial purposes, and provided the user gives appropriate credit to the author(s) (with a link to the formal publication through the relevant DOI); includes a link to the license; indicates if changes were made; and does not represent the author(s) as endorsing the adaptation of the article or modify the article in such a way as to damage the authors' honor or reputation.
-                </p>
+            <section id="refund" className="border-b border-gray-200 py-10">
+              <h2 className="text-3xl font-bold text-gray-900">Refund Policy</h2>
+              <p className="mt-5 leading-8 text-gray-700">
+                IJMAR maintains a clear and transparent refund policy for Article Processing
+                Charges (APC). Authors are requested to read this policy carefully before making
+                any payment.
+              </p>
 
-                <h3 id="cc-by-nc-nd" className="text-2xl font-semibold mt-8 mb-4">
-                  Creative Commons Attribution-NonCommercial-NoDerivs (CC BY-NC-ND)
-                </h3>
-                <p className="text-gray-700">
-                  Allows users to: distribute and copy the article; and include in a collective work (such as an anthology). These uses are permitted only for non-commercial purposes, and provided the user gives appropriate credit to the author(s) (with a link to the formal publication through the relevant DOI); provides a link to the license; and does not alter or modify the article.
-                </p>
+              <h3 className="mt-8 text-2xl font-semibold text-gray-900">APC Payment Conditions</h3>
+              <p className="mt-4 leading-8 text-gray-700">
+                APC is payable only upon formal acceptance of a manuscript. Authors should not
+                make any payment at the time of submission. Payments made without receiving a
+                formal acceptance letter from the Editor-in-Chief will not be processed for
+                publication.
+              </p>
 
-                <p className="mt-6 text-gray-700">
-                  If you need to comply with your funding body policy you can apply for a CC BY license after your manuscript is accepted for publication.
-                </p>
-              </section>
+              <h3 className="mt-8 text-2xl font-semibold text-gray-900">Refund Eligibility</h3>
+              <BulletList items={refundEligibility} />
 
-              {/* Article Publishing Charge (APC) */}
-              <section id="apc">
-                <h2 className="text-3xl font-bold text-gray-900 mb-6">
-                  Article Publishing Charge (APC)
-                </h2>
-                <p className="text-gray-700 mb-6">
-                  To provide open access, this journal has a publication fee (Article Publishing Charge, APC) which needs to be met by the authors, or their institution or funders, for each article published open access. This ensures your article will be immediately and permanently free to access by everyone.
-                </p>
+              <h3 className="mt-8 text-2xl font-semibold text-gray-900">Refund Process</h3>
+              <p className="mt-4 leading-8 text-gray-700">
+                Refund requests must be submitted in writing to accounts@ijmar.org within 14
+                days of payment. Approved refunds will be processed within 30 working days
+                through the original payment method.
+              </p>
+            </section>
 
-                <div className="overflow-x-auto mb-6">
-                  <table className="min-w-full border border-gray-200">
-                    <thead>
-                      <tr className="bg-gray-50">
-                        <th className="px-6 py-4 text-left font-medium text-gray-900 border-b">
-                          Article type
-                        </th>
-                        <th className="px-6 py-4 text-left font-medium text-gray-900 border-b">
-                          Article Publishing Charge (excl. taxes)
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td className="px-6 py-4 border-b">All articles</td>
-                        <td className="px-6 py-4 border-b font-medium">USD 3990</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
+            <section id="author-rights" className="border-b border-gray-200 py-10">
+              <h2 className="text-3xl font-bold text-gray-900">Author Rights</h2>
+              <BulletList items={authorRights} />
+            </section>
 
-                <h3 className="text-2xl font-semibold mb-4">Best price promise</h3>
-                <p className="text-gray-700">
-                  Our Online Author Communication System (OACS) ensures you are offered the lowest possible Article Publishing Charge to publish an article in your chosen journal. During submission you will be presented with a personalized OA Article Publishing Charge based on your individual context (your country, institutional affiliation, and any society membership for example) as well as considering the journal involved.
-                </p>
-                <p className="mt-4">
-                  <Link
-                    href="https://www.elsevier.com/open-access/pricing"
-                    className="text-blue-600 hover:underline"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Learn more about Elsevier's pricing policy →
-                  </Link>
-                </p>
-              </section>
-            </div>
+            <section id="archiving" className="border-b border-gray-200 py-10">
+              <h2 className="text-3xl font-bold text-gray-900">Archiving Policy</h2>
+              <p className="mt-5 leading-8 text-gray-700">
+                IJMAR supports long-term digital preservation of published content. The journal
+                archives all published articles in multiple digital repositories to ensure
+                permanent accessibility. Authors are encouraged to self-archive their accepted
+                manuscripts in institutional repositories and preprint servers.
+              </p>
+            </section>
+
+            <section id="copyright" className="border-b border-gray-200 py-10">
+              <h2 className="text-3xl font-bold text-gray-900">Copyright Policy</h2>
+              <p className="mt-5 leading-8 text-gray-700">
+                IJMAR follows an author-friendly copyright policy consistent with open access
+                publishing principles. Authors retain the copyright of their published articles.
+                By submitting a manuscript to IJMAR, authors grant the journal a non-exclusive,
+                irrevocable, worldwide license to publish, reproduce, distribute, and transmit
+                the article in all formats, both in print and electronic form, under the CC BY
+                4.0 license.
+              </p>
+              <p className="mt-5 leading-8 text-gray-700">
+                Upon acceptance of a manuscript for publication, the corresponding author is
+                required to sign and submit a Copyright Agreement Form on behalf of all
+                co-authors. This form grants IJMAR the right to publish the article and confirms
+                that the work is original, has not been published elsewhere, and all authors have
+                consented to the submission.
+              </p>
+            </section>
+
+            <section id="reuse" className="py-10">
+              <h2 className="text-3xl font-bold text-gray-900">Reuse Permissions</h2>
+              <BulletList items={reusePermissions} />
+            </section>
           </div>
         </div>
       </main>

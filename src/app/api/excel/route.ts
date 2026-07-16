@@ -228,8 +228,9 @@ export async function POST(req: NextRequest) {
         });
 
         stats.created++;
-      } catch (txErr: any) {
-        stats.errors.push(`Row ${row}: DB error — ${txErr.message}`);
+      } catch (txErr) {
+        const message = txErr instanceof Error ? txErr.message : "Unknown error";
+        stats.errors.push(`Row ${row}: DB error — ${message}`);
       }
     }
 
@@ -242,10 +243,11 @@ export async function POST(req: NextRequest) {
       stats,
     });
 
-  } catch (err: any) {
+  } catch (err) {
     console.error("[upload/articles]", err);
+    const message = err instanceof Error ? err.message : "Internal server error";
     return NextResponse.json(
-      { success: false, error: err.message ?? "Internal server error" },
+      { success: false, error: message },
       { status: 500 }
     );
   }

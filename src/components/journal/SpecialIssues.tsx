@@ -1,32 +1,56 @@
-import { CalendarDays } from 'lucide-react';
+import { BookOpenCheck } from 'lucide-react';
 
-const specialIssues = [
-  ['Human-Centered Generative AI', 'Edited by Professor Ilias Pappas, Dr. Stan Karanasios, Dr. Bonnie Nardi, Dr. Lionel Robert', '29 September 2025'],
-  ['Future of AI in Marketing', 'Edited by Michael Czinkota, Suraksha Gupta, Yichuan Wang, Parth Patel', '17 September 2025'],
-  ['IM in the Digital Era', 'Edited by Prof. Domingo Ribeiro Soriano, Prof. Daniel Palacios-Marqués', '17 September 2025'],
-  ['Culture and Morphing the Real World into the Virtual World', 'Edited by Dr. Michel Laroche', '11 July 2025'],
+const disciplines = [
+  'Engineering & Technology',
+  'Computer Science & Information Technology',
+  'Artificial Intelligence & Data Science',
+  'Management & Business Studies',
+  'Agriculture & Allied Sciences',
+  'Medical Science & Health Sciences',
+  'Pharmacy & Pharmaceutical Sciences',
+  'Biotechnology & Life Sciences',
+  'Education & Pedagogy',
+  'Social Sciences',
+  'Commerce & Economics',
+  'Law & Legal Studies',
+  'Humanities & Social Sciences',
+  'Environmental Science & Sustainability',
+  'Mathematics & Statistics',
+  'Physics & Chemistry',
+  'Nursing & Allied Health',
+  'Public Health & Epidemiology',
+  'Psychology & Behavioral Sciences',
+  'Architecture & Urban Planning',
+  'Journalism & Media Studies',
+  'Innovation, Entrepreneurship & Technology Management',
+  'Other Interdisciplinary & Emerging Domains',
 ];
 
 export default function SpecialIssuesSection() {
   return (
     <section className="journal-section bg-[#fffdf9]">
       <div className="journal-container">
-        <p className="journal-kicker">Curated scholarship</p>
-        <h2 className="journal-heading">Special issues and article collections</h2>
-        <div className="mt-9 grid border-l border-t border-[#b8ccd9] sm:grid-cols-2 lg:grid-cols-4">
-          {specialIssues.map(([title, editors, deadline], index) => (
-            <article key={title} className="flex min-h-64 flex-col border-b border-r border-[#b8ccd9] p-6 transition-colors hover:bg-[#f2f8fc]">
-              <span className="journal-serif text-3xl text-[#9dbbd0]">0{index + 1}</span>
-              <h3 className="journal-serif mt-5 text-lg font-bold leading-snug">
-                <a href="#" className="journal-link">{title}</a>
-              </h3>
-              <p className="mt-3 text-sm leading-6 text-[#706861]">{editors}</p>
-              <p className="mt-auto flex items-center gap-2 pt-5 text-xs font-bold text-[#4c443e]">
-                <CalendarDays className="h-4 w-4 text-[#145b8f]" /> {deadline}
-              </p>
+        <p className="journal-kicker">Aims &amp; Scope — Overview</p>
+        <h2 className="journal-heading">Multidisciplinary academic publishing</h2>
+        <p className="mt-6 max-w-4xl leading-8 text-[#574e48]">
+          IJMAR publishes high-quality, peer-reviewed scholarly work across a wide range of
+          academic disciplines. The journal actively encourages interdisciplinary, innovative
+          submissions relevant to the global academic and professional community.
+        </p>
+
+        <div className="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {disciplines.map((discipline) => (
+            <article key={discipline} className="flex items-center gap-3 border border-[#b8ccd9] bg-[#f5f9fc] p-4">
+              <BookOpenCheck className="h-5 w-5 shrink-0 text-[#145b8f]" />
+              <span className="font-bold text-[#2f2925]">{discipline}</span>
             </article>
           ))}
         </div>
+        <p className="mt-7 max-w-4xl rounded-xl bg-[#edf5fa] p-5 leading-8 text-[#0d4169]">
+          The list is indicative and not exhaustive. IJMAR welcomes manuscripts from any
+          academic discipline that contributes to the advancement of knowledge and meets the
+          quality standards of the journal.
+        </p>
       </div>
     </section>
   );

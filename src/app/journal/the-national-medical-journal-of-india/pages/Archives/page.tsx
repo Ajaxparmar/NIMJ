@@ -87,6 +87,9 @@ import { Archive, Calendar, Search as SearchIcon, Download } from 'lucide-react'
 import Link from 'next/link';
 import SearchSection from '@/components/SearchSection'; // ← new client component (create below)
 import Sidebar from '@/components/Sidebar';
+import { prisma } from '@/lib/prisma';
+
+export const dynamic = 'force-dynamic';
 
 interface Issue {
   id: string;
@@ -108,24 +111,50 @@ interface Volume {
 
 async function getVolumes(): Promise<Volume[]> {
   try {
-    const res = await fetch('http://localhost:3002/api/volumes', {
-      cache: 'no-store',
+    const volumes = await prisma.volume.findMany({
+      where: {
+        isVisible: true,
+        Archive: true,
+      },
+      include: {
+        issues: {
+          where: {
+            isVisible: true,
+          },
+          orderBy: [
+            { year: 'desc' },
+            { issueNumber: 'asc' },
+          ],
+          select: {
+            id: true,
+            issueNumber: true,
+            year: true,
+            period: true,
+            description: true,
+            _count: {
+              select: { papers: true },
+            },
+          },
+        },
+        _count: {
+          select: { papers: true },
+        },
+      },
+      orderBy: {
+        createdAt: 'desc',
+      },
     });
 
-    if (!res.ok) throw new Error('Failed to fetch volumes');
-
-    const json = await res.json();
-    let volumesData: Volume[] = [];
-
-    if (json.success && typeof json.message === 'string') {
-      volumesData = JSON.parse(json.message);
-    } else if (Array.isArray(json)) {
-      volumesData = json;
-    } else if (json.data && Array.isArray(json.data)) {
-      volumesData = json.data;
-    }
-
-    return volumesData;
+    return volumes.map((volume) => ({
+      ...volume,
+      description: volume.description ?? '',
+      issues: volume.issues.map((issue) => ({
+        ...issue,
+        year: issue.year ?? 0,
+        period: issue.period ?? '',
+        description: issue.description ?? '',
+      })),
+    }));
   } catch (error) {
     console.error('Error fetching volumes:', error);
     return [];
@@ -155,7 +184,7 @@ export default async function ArchivesPage() {
             <h1 className="text-xl md:text-xl font-bold text-gray-900">Archives</h1>
           </div>
           <p className="text-xl text-gray-600 leading-relaxed">
-            Browse all published issues of The National Medical Journal of India
+            Browse all published issues of the International Journal of Multidisciplinary Academic Review
           </p>
         </div>
 

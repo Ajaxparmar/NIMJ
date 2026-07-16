@@ -5,8 +5,18 @@ import bcrypt from "bcryptjs";
 import { unauthorized } from "next/navigation";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 import { getServerSession } from "next-auth";
+import type { Prisma } from "@prisma/client";
 
 const SALT_ROUNDS = 12;
+
+function hasPrismaErrorCode(error: unknown, code: string) {
+  return (
+    typeof error === "object" &&
+    error !== null &&
+    "code" in error &&
+    (error as { code?: unknown }).code === code
+  );
+}
 
 
 export async function GET() {
@@ -95,7 +105,7 @@ export async function PATCH(request: NextRequest) {
       );
     }
 
-    const updateData: any = {};
+    const updateData: Prisma.UserUpdateInput = {};
 
     if (username) updateData.username = username;
     if (email) updateData.email = email.toLowerCase();
@@ -134,10 +144,10 @@ export async function PATCH(request: NextRequest) {
     });
 
     return NextResponse.json({ success: true, data: updatedUser });
-  } catch (error: any) {
+  } catch (error) {
     console.error("PATCH /admin/users error:", error);
 
-    if (error.code === "P2002") {
+    if (hasPrismaErrorCode(error, "P2002")) {
       return NextResponse.json(
         { success: false, error: "Username or email already exists" },
         { status: 409 }
@@ -184,10 +194,10 @@ export async function DELETE(request: NextRequest) {
     });
 
     return NextResponse.json({ success: true });
-  } catch (error: any) {
+  } catch (error) {
     console.error("DELETE /admin/users error:", error);
 
-    if (error.code === "P2025") {
+    if (hasPrismaErrorCode(error, "P2025")) {
       return NextResponse.json(
         { success: false, error: "User not found" },
         { status: 404 }

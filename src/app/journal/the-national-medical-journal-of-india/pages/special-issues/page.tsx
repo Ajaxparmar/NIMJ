@@ -2,6 +2,9 @@ import Header from '@/components/journal/Header';
 import Footer from '@/components/JournalFooter';
 import { BookOpen, Calendar, Search, Download, Star } from 'lucide-react';
 import Link from 'next/link';
+import { prisma } from '@/lib/prisma';
+
+export const dynamic = 'force-dynamic';
 
 interface Issue {
   id: string;
@@ -24,30 +27,58 @@ interface Volume {
   Archive: boolean;
 }
 
-// async function getCurrentVolume(): Promise<Volume | null> {
-//   try {
-//     const res = await fetch('http://localhost:3002/api/special-issues', {
-//       cache: 'no-store',
-//     });
-//     if (!res.ok) return null;
-//     const json = await res.json();
-//     return json.success && json.data ? json.data : null;
-//   } catch {
-//     return null;
-//   }
-// }
-
 async function getCurrentVolume(): Promise<Volume | null> {
   try {
-    const res = await fetch('/api/special-issues', {
-      cache: 'no-store',
+    const volume = await prisma.volume.findFirst({
+      where: {
+        isVisible: true,
+        issues: {
+          some: {
+            SpecialIssue: true,
+            isVisible: true,
+          },
+        },
+      },
+      orderBy: { createdAt: 'desc' },
+      include: {
+        issues: {
+          where: {
+            SpecialIssue: true,
+            isVisible: true,
+          },
+          orderBy: { createdAt: 'desc' },
+          include: {
+            _count: {
+              select: {
+                papers: {
+                  where: {
+                    status: 'PUBLISHED',
+                    isVisible: true,
+                  },
+                },
+              },
+            },
+          },
+        },
+        _count: {
+          select: { papers: true },
+        },
+      },
     });
 
-    if (!res.ok) return null;
+    if (!volume) return null;
 
-    const json = await res.json();
-
-    return json?.success && json?.data ? json.data : null;
+    return {
+      ...volume,
+      description: volume.description ?? '',
+      issues: volume.issues.map((issue) => ({
+        ...issue,
+        year: issue.year ?? undefined,
+        period: issue.period ?? undefined,
+        description: issue.description ?? undefined,
+        imageUrl: issue.imageUrl ?? undefined,
+      })),
+    };
   } catch (error) {
     console.error('Error fetching current volume:', error);
     return null;
